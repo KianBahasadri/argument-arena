@@ -30,7 +30,7 @@ checksum-verified platform build into ignored `.tools/`.
 | `training.py`, `curriculum.py` | [Training](training.md) |
 | `profiles.py`, `competition.py`, `member_ui.py` | [Member features](profiles-and-ratings.md) |
 | `repository.py`, `storage.py` | SQL and serialized transactions |
-| `worker.py`, `runtime.py`, `health.py`, `locking.py`, `logging.py`, `cli.py` | [Operations](operations.md) |
+| `worker.py`, `runtime.py`, `stats_api.py`, `health.py`, `locking.py`, `logging.py`, `cli.py` | [Operations](operations.md) |
 | `ui.py`, `messages.py`, `help_ui.py` | Shared panels, rendering and safe guidance |
 
 `Panel` and `Form` enforce panel owner, guild and 15-minute lifetime checks.

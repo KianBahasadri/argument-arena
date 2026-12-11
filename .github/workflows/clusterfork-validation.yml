@@ -34,7 +34,7 @@ jobs:
     name: Publish container image
     needs: validate
     if: >-
-      github.repository == 'KianBahasadri/argument-arena' &&
+      github.repository == 'klever-lab/argument-arena' &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
@@ -43,7 +43,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE_NAME: ghcr.io/kianbahasadri/argument-arena
+      IMAGE_NAME: ghcr.io/klever-lab/argument-arena
     steps:
       - name: Check out validated commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

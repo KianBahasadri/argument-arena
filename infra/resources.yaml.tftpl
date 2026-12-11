@@ -57,6 +57,10 @@ spec:
         - name: bot
           image: ${image}
           imagePullPolicy: IfNotPresent
+          ports:
+            - name: stats
+              containerPort: 8080
+              protocol: TCP
           startupProbe:
             exec:
               command: [argument-arena, healthcheck, --liveness]
@@ -90,6 +94,10 @@ spec:
               value: "${llm_model}"
             - name: AA_LLM_ENDPOINT
               value: "${llm_endpoint}"
+            - name: AA_STATS_HOST
+              value: "0.0.0.0"
+            - name: AA_STATS_PORT
+              value: "8080"
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -170,3 +178,40 @@ spec:
       ports:
         - protocol: TCP
           port: 443
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: argument-arena-stats
+  namespace: argument-arena
+spec:
+  type: ClusterIP
+  selector:
+    app: argument-arena
+  ports:
+    - name: stats
+      port: 8080
+      targetPort: stats
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: stats-ingress
+  namespace: argument-arena
+spec:
+  podSelector:
+    matchLabels:
+      app: argument-arena
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: klever-academy
+          podSelector:
+            matchLabels:
+              app: klever-academy
+      ports:
+        - protocol: TCP
+          port: 8080

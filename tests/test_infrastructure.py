@@ -37,11 +37,12 @@ class InfrastructureTests(unittest.TestCase):
         self.assertEqual(claim["accessModes"], ["ReadWriteOnce"])
         self.assertEqual(claim["resources"]["requests"]["storage"], "1Gi")
         self.assertFalse(
-            any(
-                r["kind"] in ("PersistentVolume", "Service", "Ingress", "Secret")
-                for r in resources.values()
-            )
+            any(r["kind"] in ("PersistentVolume", "Ingress", "Secret") for r in resources.values())
         )
+        service = resources["Service/argument-arena-stats"]["spec"]
+        self.assertEqual(service["type"], "ClusterIP")
+        self.assertEqual(service["selector"], {"app": "argument-arena"})
+        self.assertEqual(service["ports"][0]["port"], 8080)
 
     def test_claim_allows_consumer_placement_and_nonroot_database_writes(self):
         resources = self.resources()
@@ -68,6 +69,17 @@ class InfrastructureTests(unittest.TestCase):
         self.assertEqual({p["port"] for p in egress[0]["ports"]}, {53})
         self.assertEqual(egress[1]["ports"], [{"protocol": "TCP", "port": 443}])
         self.assertIn("100.64.0.0/10", egress[1]["to"][0]["ipBlock"]["except"])
+        ingress = resources["NetworkPolicy/stats-ingress"]["spec"]
+        self.assertEqual(ingress["policyTypes"], ["Ingress"])
+        self.assertEqual(
+            ingress["ingress"][0]["from"][0]["namespaceSelector"]["matchLabels"],
+            {"kubernetes.io/metadata.name": "klever-academy"},
+        )
+        self.assertEqual(
+            ingress["ingress"][0]["from"][0]["podSelector"]["matchLabels"],
+            {"app": "klever-academy"},
+        )
+        self.assertEqual(ingress["ingress"][0]["ports"], [{"protocol": "TCP", "port": 8080}])
 
     def test_credential_rotation_changes_the_pod_template(self):
         original = self.resources()["Deployment/bot"]["spec"]["template"]

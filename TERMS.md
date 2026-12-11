@@ -16,6 +16,6 @@ professional advice. The service is provided as available and may change or stop
 to applicable law. These terms do not limit rights or liability that cannot legally be limited.
 
 For support or disputes, contact server staff or
-[request a private contact method](https://github.com/KianBahasadri/argument-arena/issues/new).
+[request a private contact method](https://github.com/klever-lab/argument-arena/issues/new).
 Do not include private information in public issues. Independently hosted copies have their
 own operators. Updates to these terms will carry a revised effective date.

@@ -81,7 +81,9 @@ HELP = {
         "insight corrections/exclusions and removal. Defaults are analysis off, "
         "private visibility and no training sharing. Staff cannot bypass another "
         "member's profile privacy.\n\nOpen `/leaderboard` for competitive standings "
-        "and filter by topic, period, format or activity. Public match records and "
+        "and filter by topic, period, format or activity. Public standings and debate "
+        "activity are also viewable on KLEVER Academy (https://academy.klever.lol/#/arena). "
+        "Public match records and "
         "optional generated insights are separate. Casual play, cancellations, "
         "inconclusive results and training do not change Elo.",
     ),

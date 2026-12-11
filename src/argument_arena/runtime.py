@@ -10,6 +10,7 @@ from argument_arena.config import Config
 from argument_arena.health import HEARTBEAT_INTERVAL, write_health
 from argument_arena.locking import process_lock
 from argument_arena.logging import configure_logging
+from argument_arena.stats_api import serve_stats
 from argument_arena.storage import Storage
 
 logger = logging.getLogger(__name__)
@@ -58,6 +59,13 @@ async def run(config: Config, stop: asyncio.Event | None = None) -> None:
                         asyncio.create_task(stop.wait(), name="shutdown"),
                         asyncio.create_task(client.worker.run(), name="arena-worker"),
                     ]
+                    if config.stats_port is not None:
+                        tasks.append(
+                            asyncio.create_task(
+                                serve_stats(client, config.stats_host, config.stats_port),
+                                name="stats-api",
+                            )
+                        )
                     try:
                         done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
                         for task in done:
