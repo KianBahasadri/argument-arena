@@ -8,7 +8,13 @@ from dataclasses import dataclass, field
 
 import discord
 
-from argument_arena.arena import MAX_CLAIM_LENGTH, require_staff, validate_debate
+from argument_arena.arena import (
+    MAX_CLAIM_LENGTH,
+    chess_clock_settings,
+    format_clock,
+    require_staff,
+    validate_debate,
+)
 from argument_arena.messages import PROPOSAL_CHANGED, job_guidance
 from argument_arena.providers import ProviderError
 from argument_arena.repository import encode
@@ -50,11 +56,12 @@ def summary(match, *, draft=False):
         + f" · revision {match['revision']}",
         inline=False,
     )
-    clock = (
-        f"{settings['inactivity']['hours']} hours after a required speaker is designated"
-        if settings["inactivity"]["enabled"]
-        else "No response deadline"
-    )
+    if cc := chess_clock_settings(match):
+        clock = f"Chess clock: {cc['initial_minutes']}m + {cc['increment_seconds']}s per turn"
+    elif settings["inactivity"]["enabled"]:
+        clock = f"{settings['inactivity']['hours']} hours after a required speaker is designated"
+    else:
+        clock = "No response deadline"
     limits = settings["limits"]
     embed.add_field(
         name="Clock and limits",
@@ -104,6 +111,20 @@ def summary(match, *, draft=False):
             )
         if match.get("next"):
             embed.add_field(name="Next required speaker", value=f"<@{match['next']}>")
+        if chess_clock_settings(match) and match.get("clocks"):
+            clock_lines = []
+            for player in match["players"]:
+                line = f"<@{player}>: {format_clock(match['clocks'][player])}"
+                if (
+                    match["state"] == "active"
+                    and match.get("next") == player
+                    and match.get("deadline")
+                ):
+                    line += f" (active · flags <t:{int(match['deadline'])}:R>)"
+                elif match["state"] == "paused" and match.get("next") == player:
+                    line += " (paused)"
+                clock_lines.append(line)
+            embed.add_field(name="Chess clocks", value="\n".join(clock_lines), inline=False)
         if match.get("deadline"):
             embed.add_field(
                 name="Exact response deadline",
@@ -277,6 +298,10 @@ async def start_match(interaction, client):
 
 ACTIONS = {
     "status": ("Status", "State, speaker, exact deadline and job status"),
+    "time_control": (
+        "Time control",
+        "Choose standard deadline or chess clock before a challenger joins",
+    ),
     "settings": ("Features", "Review every feature and parameter"),
     "edit": ("Edit challenger's claim", "Propose a new revision; both must reconfirm"),
     "preset": ("Choose a preset", "Replace features and reset both confirmations"),
@@ -307,6 +332,8 @@ def available_actions(match, who, config, now):
     state, settings = match["state"], match["settings"]
     if settings["claims"]["enabled"]:
         choices.append("claims")
+    if state == "lfg" and player:
+        choices.append("time_control")
     if state == "challenge" and player:
         choices += ["edit", "preset", "accept", "decline"]
     if (
@@ -355,7 +382,7 @@ class MatchView(Panel):
         self.match = match
         available = available_actions(match, who, config, client.arena.clock())
         preferred = {
-            "lfg": ("status", "settings", "cancel"),
+            "lfg": ("time_control", "status", "settings", "cancel"),
             "challenge": ("accept", "decline", "edit", "settings"),
             "active": ("submit", "agree", "pause", "claims"),
             "paused": ("agree", "resume", "claims", "status"),
@@ -429,6 +456,120 @@ class MatchView(Panel):
             await show_settings(
                 interaction, SettingsTarget(self.client, self.owner, match_id=current["id"])
             )
+        elif action == "time_control":
+            panel = Panel(self.client, self.owner)
+            presets = {
+                "standard": (
+                    "Standard deadline (24h)",
+                    {
+                        "chess_clock": {"enabled": False},
+                        "inactivity": {"enabled": True, "hours": 24},
+                    },
+                ),
+                "5_15": (
+                    "Chess clock · 5m + 15s",
+                    {
+                        "chess_clock": {
+                            "enabled": True,
+                            "initial_minutes": 5,
+                            "increment_seconds": 15,
+                        },
+                        "turns": {"enabled": True},
+                    },
+                ),
+                "15_30": (
+                    "Chess clock · 15m + 30s",
+                    {
+                        "chess_clock": {
+                            "enabled": True,
+                            "initial_minutes": 15,
+                            "increment_seconds": 30,
+                        },
+                        "turns": {"enabled": True},
+                    },
+                ),
+                "30_60": (
+                    "Chess clock · 30m + 60s",
+                    {
+                        "chess_clock": {
+                            "enabled": True,
+                            "initial_minutes": 30,
+                            "increment_seconds": 60,
+                        },
+                        "turns": {"enabled": True},
+                    },
+                ),
+            }
+
+            async def apply_tc(request, choice):
+                if choice == "custom":
+                    cc = current["settings"].get("chess_clock") or {
+                        "initial_minutes": 15,
+                        "increment_seconds": 30,
+                    }
+
+                    async def submitted(modal_req, values):
+                        patch = {
+                            "chess_clock": {
+                                "enabled": True,
+                                "initial_minutes": number(
+                                    values["initial_minutes"], "Initial minutes"
+                                ),
+                                "increment_seconds": number(
+                                    values["increment_seconds"], "Increment seconds"
+                                ),
+                            },
+                            "turns": {"enabled": True},
+                        }
+                        await self.client.arena.settings(
+                            actor(modal_req),
+                            current["id"],
+                            patch,
+                            expected_revision=current["revision"],
+                        )
+                        await show_match(modal_req, self.client, current["id"])
+
+                    await request.response.send_modal(
+                        Form(
+                            panel,
+                            "Custom chess clock",
+                            [
+                                Field(
+                                    "initial_minutes",
+                                    "Initial minutes (1–10000)",
+                                    str(cc["initial_minutes"]),
+                                    max_length=5,
+                                ),
+                                Field(
+                                    "increment_seconds",
+                                    "Increment seconds per turn (0–3600)",
+                                    str(cc["increment_seconds"]),
+                                    max_length=4,
+                                ),
+                            ],
+                            submitted,
+                        )
+                    )
+                    return
+                await self.client.arena.settings(
+                    actor(request),
+                    current["id"],
+                    presets[choice][1],
+                    expected_revision=current["revision"],
+                )
+                await show_match(request, self.client, current["id"])
+
+            panel.actions(
+                [(k, v[0]) for k, v in presets.items()] + [("custom", "Custom chess clock")],
+                apply_tc,
+                columns=2,
+            )
+            panel.button("Back to match", self.back, row=3)
+            await respond(
+                interaction,
+                "Choose a time control while waiting in LFG. Rules lock when a challenger joins.",
+                panel,
+            )
         elif action == "edit":
 
             async def save(request, values):
@@ -492,6 +633,18 @@ class MatchView(Panel):
                     if current["deadline"]
                     else None,
                     "remaining_seconds": current.get("remaining"),
+                    "clocks": current.get("clocks"),
+                    "clocks_formatted": (
+                        {p: format_clock(s) for p, s in current["clocks"].items()}
+                        if current.get("clocks")
+                        else None
+                    ),
+                    "clock_started": current.get("clock_started"),
+                    "flag_relative": (
+                        f"<t:{int(current['deadline'])}:R>"
+                        if chess_clock_settings(current) and current.get("deadline")
+                        else None
+                    ),
                     "turns": current["turn"],
                     "proposal": current["proposal"],
                     "jobs": jobs,
@@ -537,20 +690,39 @@ class MatchView(Panel):
                 panel,
             )
         elif action == "extend":
+            if chess_clock_settings(current):
 
-            async def extend(request, values):
-                await self.lifecycle(
-                    request, current, "extend", {"hours": number(values["hours"], "Hours")}
-                )
+                async def extend_clock(request, values):
+                    await self.lifecycle(
+                        request,
+                        current,
+                        "extend",
+                        {"minutes": number(values["minutes"], "Minutes")},
+                    )
 
-            await interaction.response.send_modal(
-                Form(
-                    self,
-                    "Propose a deadline extension",
-                    [Field("hours", "Extra hours (1–168)", "24", max_length=3)],
-                    extend,
+                await interaction.response.send_modal(
+                    Form(
+                        self,
+                        "Propose a clock extension",
+                        [Field("minutes", "Extra minutes (1–1440)", "5", max_length=4)],
+                        extend_clock,
+                    )
                 )
-            )
+            else:
+
+                async def extend(request, values):
+                    await self.lifecycle(
+                        request, current, "extend", {"hours": number(values["hours"], "Hours")}
+                    )
+
+                await interaction.response.send_modal(
+                    Form(
+                        self,
+                        "Propose a deadline extension",
+                        [Field("hours", "Extra hours (1–168)", "24", max_length=3)],
+                        extend,
+                    )
+                )
         elif action == "agree":
             proposal = self.match.get("proposal")
             if not proposal or proposal != current["proposal"]:

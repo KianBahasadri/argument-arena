@@ -11,7 +11,10 @@ form, draft or acceptance step. `/match` also offers **Start a match** in its
 ordinary match browser. Both call `Arena.open_match`.
 
 The initial saved state is `lfg`, with one player, no topic, no next speaker and
-no response deadline. Rules are a snapshot of server defaults and are read-only.
+no response deadline. Rules start as a snapshot of server defaults; while waiting
+in `lfg`, the opener can choose the time control (standard deadline, chess-clock
+presets or custom `initial_minutes` + `increment_seconds`) via `/match`, which
+posts an updated notice in the LFG channel. Rules lock once a challenger joins.
 The origin channel or thread URL is retained. Opening is restricted to human
 members and obeys the server's creation cooldown and concurrent match limit.
 The configured active route is required before a match can open.
@@ -71,9 +74,22 @@ Concession immediately records a loss in an active or paused match after the
 private confirmation button is used. Authorized staff can apply lifecycle
 actions immediately; those actions are audited.
 
-Pausing freezes remaining response time. Resuming restores it. Extensions allow
-1–168 hours and require an existing deadline or paused time. Flexible matches can
-agree on a required speaker through **Request a speaker**.
+Pausing freezes remaining response time (and for chess-clock matches, deducts
+elapsed time from the active speaker's bank and clears `clock_started` and
+`deadline`). Resuming restores it (`clock_started = now`, `deadline = now + bank`).
+Extensions allow 1–168 hours for standard deadlines, or 1–1440 minutes added to
+the active speaker's bank for chess-clock matches, and require an existing
+deadline or paused time. Flexible matches can agree on a required speaker
+through **Request a speaker**.
+
+With `chess_clock` enabled, both players start with `initial_minutes * 60`
+seconds once the match becomes `active` (LFG wait time and the two opening turns
+do not drain clocks). Each completed turn (in `message` or `submit` mode) deducts
+elapsed time from the acting player's bank, forfeits if `<= 0`, or adds
+`increment_seconds` and starts the opponent's clock (`deadline = clock_started + bank`).
+When `reminders` are enabled and `initial_minutes * 60 > 120`, a one-time low-time
+warning is emitted per player once their remaining bank drops to
+`<= max(60, initial_seconds * 0.2)`.
 
 Enabled round or message limits automatically finish the debate. A round is two
 completed turns. Final judging changes the state to `judging`; without judging,
@@ -112,9 +128,11 @@ a challenger. Official message IDs make replay idempotent.
 Saved message revisions mark earlier extracted claims stale. Changes after a
 completed result flag it for staff review, remove affected generated insights and
 replay ratings. Deleted active channels pause the response clock for staff
-resolution. During outages or worker gaps longer than 60 seconds, deadlines are
-extended by the unobserved interval before forfeit checks. Reconciliation must
-succeed before the worker resumes connected deadline processing.
+resolution. During outages or worker gaps longer than 60 seconds, deadlines (and
+`clock_started` on chess-clock matches) are extended by the unobserved interval
+before forfeit checks. Reconciliation must succeed before the worker resumes
+connected deadline processing. The worker wakes ahead of its 15-second sleep
+interval when an active chess-clock match has an upcoming deadline.
 
 ## Existing challenges
 

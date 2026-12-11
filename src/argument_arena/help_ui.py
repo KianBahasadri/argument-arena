@@ -14,8 +14,9 @@ HELP = {
         "messages count toward the debate.\n4. Continue debating in the same "
         "channel. Open `/match` for Features, turns, deadlines and controls. "
         "The opener responds next when alternating turns are enabled.\n\n"
-        "You can cancel your LFG match while waiting. No response deadline runs "
-        "until a challenger joins. Unmatched channels expire after seven days.",
+        "You can cancel your LFG match or choose its time control (standard deadline "
+        "or chess clock) in `/match` while waiting. No response deadline or chess clock "
+        "runs until a challenger joins. Unmatched channels expire after seven days.",
     ),
     "controls": (
         "During a match",
@@ -54,10 +55,14 @@ HELP = {
         "order has no response clock until both agree on a"
         " speaker request (or staff designate one). The accepted response window "
         "can differ from 24 hours or be disabled.\n\nIf the required speaker misses "
-        "an enabled deadline, they forfeit. An agreed pause freezes remaining time;"
-        " resume restores it. Edits, reactions and discussion messages do not reset"
-        " the clock. Status shows the exact deadline. An unreviewed judging failure"
-        " does not become a loss; staff can resolve it.",
+        "an enabled deadline or their chess clock flags, they forfeit. With chess-clock "
+        "timing enabled, each player starts with an independent time bank after the two "
+        "opening turns, loses elapsed thinking time per completed turn, and gains any "
+        "configured Fischer increment. An agreed pause freezes remaining time; resume "
+        "restores it, and chess-clock extensions add minutes to the active speaker's "
+        "bank. Edits, reactions and discussion messages do not reset the clock. Status "
+        "shows the exact deadline. An unreviewed judging failure does not become a loss; "
+        "staff can resolve it.",
     ),
     "training": (
         "Training",

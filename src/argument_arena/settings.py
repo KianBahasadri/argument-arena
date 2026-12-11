@@ -49,6 +49,7 @@ DEFAULTS = {
     "feedback": {"enabled": True, "detail": "full", "delivery": "public"},
     "turns": {"enabled": True, "first": 0, "structure": "message"},
     "inactivity": {"enabled": True, "hours": 24},
+    "chess_clock": {"enabled": False, "initial_minutes": 15, "increment_seconds": 30},
     "reminders": {"enabled": True, "before_hours": 2, "delivery": "channel"},
     "limits": {"enabled": False, "rounds": 10, "messages": 100, "characters": 4000},
     "reactions": {"enabled": True, "allowed": []},
@@ -74,7 +75,13 @@ ENUMS = {
 
 
 def match_settings(patch: dict | None = None, base: dict | None = None) -> dict:
-    result = deepcopy(DEFAULTS if base is None else base)
+    result = deepcopy(DEFAULTS)
+    if base is not None:
+        for feature, values in base.items():
+            if feature in result and isinstance(values, dict):
+                result[feature].update(deepcopy(values))
+            else:
+                result[feature] = deepcopy(values)
     if patch is not None:
         if not isinstance(patch, dict) or set(patch) - set(DEFAULTS):
             raise ArenaError(
@@ -136,7 +143,19 @@ def match_settings(patch: dict | None = None, base: dict | None = None) -> dict:
                     "Reopen the parameter form and enter a value in that range; durations, "
                     "frequencies, depths and limits must also be greater than zero."
                 )
-            if key in {"every", "depth", "hours", "rounds", "messages", "characters"} and value < 1:
+            if (
+                key
+                in {
+                    "every",
+                    "depth",
+                    "hours",
+                    "initial_minutes",
+                    "rounds",
+                    "messages",
+                    "characters",
+                }
+                and value < 1
+            ):
                 raise ArenaError(
                     f"The {feature}.{key} value must be greater than zero. "
                     "Enter at least 1 in the parameter form. To stop using the feature, "
@@ -180,10 +199,22 @@ def match_settings(patch: dict | None = None, base: dict | None = None) -> dict:
             "patch; custom rubric names are not implemented. To adjust scoring, use Features "
             "→ Final judging → Weights and keep all six weights totaling 100."
         )
+    if result["chess_clock"]["increment_seconds"] > 3600:
+        raise ArenaError(
+            "Chess clock increment_seconds must be a whole number from 0 to 3600 seconds. "
+            "Open Features → Chess clock and enter a smaller increment before saving."
+        )
+    if result["chess_clock"]["enabled"] and not result["turns"]["enabled"]:
+        raise ArenaError(
+            "Chess clock requires alternating turns to be enabled. Open Features → Turn order "
+            "and turn it on before enabling Chess clock."
+        )
     if not result["research"]["enabled"]:
         result["corrections"]["enabled"] = False
     if not result["judging"]["enabled"]:
         result["ranked"]["enabled"] = False
+    if result["chess_clock"]["enabled"]:
+        result["inactivity"]["enabled"] = False
     if result["reminders"]["enabled"] and result["inactivity"]["enabled"]:
         if result["reminders"]["before_hours"] >= result["inactivity"]["hours"]:
             raise ArenaError(
@@ -194,7 +225,15 @@ def match_settings(patch: dict | None = None, base: dict | None = None) -> dict:
             )
     if result["ranked"]["enabled"]:
         required = ranked_settings()
-        for feature in ("judging", "coaching", "live_scores", "turns", "inactivity", "limits"):
+        for feature in (
+            "judging",
+            "coaching",
+            "live_scores",
+            "turns",
+            "inactivity",
+            "chess_clock",
+            "limits",
+        ):
             if result[feature] != required[feature]:
                 raise ArenaError(
                     f"Ranked-v1 requires the shared {feature} configuration so rated matches "
@@ -245,6 +284,9 @@ def server_defaults() -> dict[str, Any]:
             "ranked": ranked_settings(),
             "research-off": match_settings({"research": {"enabled": False}}),
             "coaching": match_settings({"coaching": {"enabled": True}}),
+            "chess-clock": match_settings(
+                {"chess_clock": {"enabled": True, "initial_minutes": 15, "increment_seconds": 30}}
+            ),
         },
     }
 

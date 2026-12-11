@@ -61,6 +61,29 @@ def validate_debate(topic, positions):
         )
 
 
+def chess_clock_settings(match):
+    cc = match["settings"].get("chess_clock")
+    return cc if cc and cc.get("enabled") else None
+
+
+def format_clock(seconds):
+    total = max(0, int(round(seconds)))
+    hours, rem = divmod(total, 3600)
+    minutes, secs = divmod(rem, 60)
+    if hours:
+        return f"{hours}h {minutes:02d}m {secs:02d}s"
+    return f"{minutes}m {secs:02d}s"
+
+
+def time_control_summary(settings):
+    cc = settings.get("chess_clock")
+    if cc and cc.get("enabled"):
+        return f"Chess clock {cc['initial_minutes']}m + {cc['increment_seconds']}s per turn"
+    if settings["inactivity"]["enabled"]:
+        return f"Standard {settings['inactivity']['hours']}h response deadline"
+    return "No response deadline"
+
+
 class Arena:
     def __init__(self, storage, clock=time.time):
         self.repo = Repository(storage)
@@ -115,6 +138,9 @@ class Arena:
             "next": None,
             "deadline": None,
             "remaining": None,
+            "clocks": None,
+            "clock_started": None,
+            "low_time_warned": [],
             "turn": 0,
             "turn_counts": dict.fromkeys(players, 0),
             "message_count": 0,
@@ -145,7 +171,7 @@ class Arena:
                     "existing match before trying again."
                 )
 
-    async def open_match(self, actor, origin):
+    async def open_match(self, actor, origin, preset="default", *, settings=None):
         if actor.bot:
             raise ArenaError("Only human server members can open an LFG match.")
         now = self.clock()
@@ -153,11 +179,19 @@ class Arena:
             config = await unit.document("guild", actor.guild, server_defaults())
             if not config["categories"]["active"]:
                 raise ArenaError(MISSING_ROUTES)
+            if preset not in config["presets"] and preset != "default":
+                raise ArenaError(
+                    "This preset is no longer available in the server's settings. Reopen "
+                    "`/match` to load the current presets before opening a match."
+                )
             recent = await unit.document("challenge_clock", f"{actor.guild}:{actor.id}", 0)
             if now - recent < config["challenge_cooldown"]:
                 seconds = math.ceil(config["challenge_cooldown"] - (now - recent))
                 raise ArenaError(f"Match cooldown active. Wait {seconds} seconds before /start.")
             await self._check_capacity(unit, actor.guild, [actor.id], config)
+            resolved = match_settings(
+                settings, config["defaults"] if preset == "default" else config["presets"][preset]
+            )
             match = self._new_match(
                 actor,
                 [actor.id],
@@ -165,7 +199,7 @@ class Arena:
                 ["", "Challenges the claim."],
                 origin,
                 config,
-                match_settings(config["defaults"]),
+                resolved,
                 "lfg",
             )
             await unit.save_match(match)
@@ -233,7 +267,7 @@ class Arena:
             if patch is None and positions is None and topic is None:
                 return match
             participant(match, actor)
-            if match["state"] != "challenge":
+            if match["state"] not in {"challenge", "lfg"}:
                 raise ArenaError(RULES_LOCKED)
             if expected_revision is not None and expected_revision != match["revision"]:
                 raise ArenaError(
@@ -243,10 +277,11 @@ class Arena:
                     "must confirm any edited revision again."
                 )
             match["settings"] = match_settings(patch, match["settings"])
-            validate_debate(
-                topic if topic is not None else match["topic"],
-                positions if positions is not None else match["positions"],
-            )
+            if match["state"] == "challenge" or topic is not None or positions is not None:
+                validate_debate(
+                    topic if topic is not None else match["topic"],
+                    positions if positions is not None else match["positions"],
+                )
             if positions is not None:
                 match["positions"] = positions
             if topic is not None:
@@ -254,6 +289,14 @@ class Arena:
             match["revision"] += 1
             match["confirmed"] = []
             await unit.save_match(match)
+            if match["state"] == "lfg" and match["channel"]:
+                await unit.notice(
+                    match,
+                    f"lfg-clock:{match_id}:{match['revision']}",
+                    f"Time control updated (rev {match['revision']}): "
+                    f"{time_control_summary(match['settings'])}.",
+                    self.clock(),
+                )
             await unit.event(
                 match_id,
                 "settings",
@@ -307,11 +350,13 @@ class Arena:
                     f"lfg:{match_id}",
                     f"<@{match['players'][0]}>, post your claim here. The first other person "
                     "to reply will challenge it and start the battle. This channel will move "
-                    "to ongoing battles. Open /match to review the rules or cancel while waiting.",
+                    f"to ongoing battles. Time control: {time_control_summary(match['settings'])}. "
+                    "Open /match to choose time control, review rules, or cancel while waiting.",
                     self.clock(),
                 )
                 return
             match["state"] = "active"
+            self._init_clocks(match)
             if match["settings"]["turns"]["enabled"]:
                 self._speaker(match, match["players"][match["settings"]["turns"]["first"]])
             await unit.save_match(match)
@@ -327,23 +372,61 @@ class Arena:
                 self.clock(),
             )
 
+    def _init_clocks(self, match):
+        if cc := chess_clock_settings(match):
+            initial = float(cc["initial_minutes"] * 60)
+            match["clocks"] = {p: initial for p in match["players"]}
+            match["clock_started"] = None
+            match["low_time_warned"] = []
+
+    def _pause_clock(self, match, now):
+        if chess_clock_settings(match) and match.get("clocks") is not None:
+            if match.get("clock_started") is not None and match.get("next") in match["clocks"]:
+                elapsed = max(0.0, now - match["clock_started"])
+                match["clocks"][match["next"]] = max(0.0, match["clocks"][match["next"]] - elapsed)
+            match["remaining"] = (
+                match["clocks"][match["next"]] if match.get("next") in match["clocks"] else None
+            )
+            match["clock_started"] = None
+            match["deadline"] = None
+        else:
+            match["remaining"] = max(0, match["deadline"] - now) if match["deadline"] else None
+            match["deadline"] = None
+        match["state"] = "paused"
+
     def _speaker(self, match, player):
+        now = self.clock()
         match["next"] = player
-        match["deadline"] = (
-            self.clock() + match["settings"]["inactivity"]["hours"] * 3600
-            if match["settings"]["inactivity"]["enabled"]
-            else None
-        )
+        if chess_clock_settings(match) and match.get("clocks") is not None:
+            match["clock_started"] = now
+            match["deadline"] = now + match["clocks"][player]
+        else:
+            match["deadline"] = (
+                now + match["settings"]["inactivity"]["hours"] * 3600
+                if match["settings"]["inactivity"]["enabled"]
+                else None
+            )
         match["reminded"] = False
 
     async def _advance(self, unit, match, player):
+        now = self.clock()
+        opponent = next(p for p in match["players"] if p != player)
+        cc = chess_clock_settings(match)
+        if cc and match.get("clocks") is not None and match.get("clock_started") is not None:
+            elapsed = max(0.0, now - match["clock_started"])
+            remaining = match["clocks"][player] - elapsed
+            if remaining <= 0:
+                match["clocks"][player] = 0.0
+                await self._close(unit, match, "forfeit", opponent, "Chess clock expired")
+                return
+            match["clocks"][player] = remaining + cc["increment_seconds"]
         match["turn"] += 1
         match["turn_counts"][player] += 1
-        opponent = next(p for p in match["players"] if p != player)
         if match["settings"]["turns"]["enabled"]:
             self._speaker(match, opponent)
         elif match["next"] is None or match["next"] == player:
             match["next"], match["deadline"] = None, None
+            match["clock_started"] = None
             match["reminded"] = False
         limits = match["settings"]["limits"]
         if limits["enabled"] and (
@@ -351,12 +434,25 @@ class Arena:
         ):
             await self._finish(unit, match)
         else:
+            if cc and match.get("clocks") is not None and match.get("deadline") is not None:
+                clocks_summary = " | ".join(
+                    f"<@{p}>: {format_clock(match['clocks'][p])}" for p in match["players"]
+                )
+                body = (
+                    f"Turn {match['turn']} complete. Next: <@{match['next']}> · "
+                    f"Flag: <t:{int(match['deadline'])}:R>\n"
+                    f"Clocks: {clocks_summary}. Open /match for controls."
+                )
+            else:
+                body = (
+                    f"Turn {match['turn']} complete. Next: {match['next']}; "
+                    f"deadline: {match['deadline']}. Open /match for the exact time and controls."
+                )
             await unit.notice(
                 match,
                 f"turn:{match['id']}:{match['turn']}",
-                f"Turn {match['turn']} complete. Next: {match['next']}; "
-                f"deadline: {match['deadline']}. Open /match for the exact time and controls.",
-                self.clock(),
+                body,
+                now,
             )
 
     async def message(self, guild, channel, message_id, author, content, url, created, bot=False):
@@ -412,6 +508,7 @@ class Arena:
                     match["players"].append(author)
                     match["confirmed"] = list(match["players"])
                     match["state"] = "active"
+                    self._init_clocks(match)
                     match["turn"] = 1
                     match["turn_counts"] = {match["players"][0]: 1, author: 0}
                     match["next"] = author if match["settings"]["turns"]["enabled"] else None
@@ -655,15 +752,22 @@ class Arena:
                         f"only when the match is {states}. Reopen `/match` to check Status "
                         "and choose from the actions available for its current state."
                     )
-                if action == "extend" and (
-                    type(data.get("hours")) is not int or not 1 <= data["hours"] <= 168
-                ):
-                    raise ArenaError(
-                        "The deadline extension must be a whole number of hours from 1 to 168"
-                        " (up to seven days). Reopen `/match` → Extend deadline and enter a "
-                        "number such as 24. The opponent must agree to the proposed extension"
-                        " before it changes the deadline."
-                    )
+                if action == "extend":
+                    if chess_clock_settings(match):
+                        if type(data.get("minutes")) is not int or not 1 <= data["minutes"] <= 1440:
+                            raise ArenaError(
+                                "The chess-clock extension must be a whole number of minutes from"
+                                " 1 to 1440 (up to 24 hours). Reopen `/match` → Extend deadline"
+                                " and enter a number such as 5. The opponent must agree to the"
+                                " proposed extension before it adds time to the clock."
+                            )
+                    elif type(data.get("hours")) is not int or not 1 <= data["hours"] <= 168:
+                        raise ArenaError(
+                            "The deadline extension must be a whole number of hours from 1 to 168"
+                            " (up to seven days). Reopen `/match` → Extend deadline and enter a "
+                            "number such as 24. The opponent must agree to the proposed extension"
+                            " before it changes the deadline."
+                        )
                 if action == "request" and (
                     match["settings"]["turns"]["enabled"]
                     or data.get("speaker") not in match["players"]
@@ -695,18 +799,38 @@ class Arena:
                 else:
                     match["proposal"] = None
                     if action == "pause":
-                        match["remaining"] = (
-                            max(0, match["deadline"] - now) if match["deadline"] else None
-                        )
-                        match["deadline"] = None
-                        match["state"] = "paused"
+                        self._pause_clock(match, now)
                     elif action == "resume":
                         match["state"] = "active"
-                        match["deadline"] = (
-                            now + match["remaining"] if match["remaining"] is not None else None
-                        )
+                        if (
+                            chess_clock_settings(match)
+                            and match.get("clocks") is not None
+                            and match.get("next") in match["clocks"]
+                        ):
+                            match["clock_started"] = now
+                            match["deadline"] = now + match["clocks"][match["next"]]
+                        else:
+                            match["deadline"] = (
+                                now + match["remaining"] if match["remaining"] is not None else None
+                            )
                     elif action == "extend":
-                        if match["deadline"] is not None:
+                        if chess_clock_settings(match):
+                            if (
+                                match.get("clocks") is not None
+                                and match.get("next") in match["clocks"]
+                            ):
+                                added = data["minutes"] * 60
+                                match["clocks"][match["next"]] += added
+                                if match["state"] == "active" and match["deadline"] is not None:
+                                    match["deadline"] += added
+                                elif match["remaining"] is not None:
+                                    match["remaining"] += added
+                            else:
+                                raise ArenaError(
+                                    "This match has no active chess clock to extend. "
+                                    "Check `/match` → Features and Status."
+                                )
+                        elif match["deadline"] is not None:
                             match["deadline"] += data["hours"] * 3600
                         elif match["remaining"] is not None:
                             match["remaining"] += data["hours"] * 3600
@@ -757,6 +881,7 @@ class Arena:
 
     async def _finish(self, unit, match):
         match["deadline"] = None
+        match["clock_started"] = None
         if match["settings"]["judging"]["enabled"]:
             match["state"] = "judging"
             await unit.job(
@@ -781,6 +906,7 @@ class Arena:
         if match["state"] == "closed":
             return
         match["state"], match["next"], match["deadline"] = "closed", None, None
+        match["clock_started"] = None
         match["proposal"] = None
         now = self.clock()
         match["vote_until"] = now + match["settings"]["audience"]["hours"] * 3600
@@ -1007,10 +1133,7 @@ class Arena:
                 return
             match["channel_unavailable"] = True
             if match["state"] == "active":
-                match["remaining"] = (
-                    max(0, match["deadline"] - self.clock()) if match["deadline"] else None
-                )
-                match["deadline"], match["state"] = None, "paused"
+                self._pause_clock(match, self.clock())
                 match["proposal"] = None
             await unit.save_match(match)
             await unit.event(
@@ -1049,6 +1172,8 @@ class Arena:
                 elif match["deadline"] is not None:
                     if outage:
                         match["deadline"] += gap
+                        if match.get("clock_started") is not None:
+                            match["clock_started"] += gap
                         if gap > 60:
                             await unit.event(
                                 match["id"], "outage_extension", None, {"seconds": gap}, now
@@ -1056,13 +1181,40 @@ class Arena:
                     if connected and not outage:
                         if now >= match["deadline"]:
                             winner = next(p for p in match["players"] if p != match["next"])
-                            await self._close(
-                                unit, match, "forfeit", winner, "Required response overdue"
+                            reason = (
+                                "Chess clock expired"
+                                if chess_clock_settings(match)
+                                else "Required response overdue"
                             )
-                        elif match["settings"]["reminders"]["enabled"] and not match.get(
-                            "reminded"
-                        ):
+                            await self._close(unit, match, "forfeit", winner, reason)
+                        elif match["settings"]["reminders"]["enabled"]:
+                            cc = chess_clock_settings(match)
                             if (
+                                cc
+                                and match.get("clocks") is not None
+                                and match.get("clock_started") is not None
+                            ):
+                                initial_seconds = cc["initial_minutes"] * 60
+                                if initial_seconds > 120:
+                                    threshold = max(60.0, initial_seconds * 0.2)
+                                    remaining_now = match["clocks"][match["next"]] - max(
+                                        0.0, now - match["clock_started"]
+                                    )
+                                    warned = match.setdefault("low_time_warned", [])
+                                    if match["next"] not in warned and remaining_now <= threshold:
+                                        warned.append(match["next"])
+                                        await unit.notice(
+                                            match,
+                                            f"low-time:{match['id']}:{match['next']}",
+                                            f"Low time warning for <@{match['next']}>: "
+                                            f"chess clock flags <t:{int(match['deadline'])}:R>.",
+                                            now,
+                                            user=match["next"]
+                                            if match["settings"]["reminders"]["delivery"]
+                                            == "private"
+                                            else None,
+                                        )
+                            elif not match.get("reminded") and (
                                 now
                                 >= match["deadline"]
                                 - match["settings"]["reminders"]["before_hours"] * 3600

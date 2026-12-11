@@ -6,7 +6,14 @@ import discord
 
 from argument_arena.arena import participant
 from argument_arena.messages import ADMIN_REQUIRED, RULES_LOCKED
-from argument_arena.settings import ENUMS, WEIGHTS, ArenaError, match_settings, ranked_settings
+from argument_arena.settings import (
+    DEFAULTS,
+    ENUMS,
+    WEIGHTS,
+    ArenaError,
+    match_settings,
+    ranked_settings,
+)
 from argument_arena.ui import Field, Form, Panel, PanelAccess, actor, number, respond, text
 
 FEATURES = {
@@ -22,6 +29,7 @@ FEATURES = {
     "feedback": "Post-match feedback",
     "turns": "Turn order",
     "inactivity": "Response deadline",
+    "chess_clock": "Chess clock",
     "reminders": "Deadline reminders",
     "limits": "Round and message limits",
     "reactions": "Audience reactions",
@@ -115,6 +123,7 @@ def toggle_patch(settings, feature):
                 "live_scores",
                 "turns",
                 "inactivity",
+                "chess_clock",
                 "limits",
             )
         }
@@ -148,8 +157,8 @@ class FeatureControls(PanelAccess, discord.ui.LayoutView):
             ("Match rules and audience", features[10:]),
         ):
             group = discord.ui.Container(discord.ui.TextDisplay(f"### {heading}"))
-            for index in range(0, len(names), 2):
-                buttons = [self.feature_button(name, editable) for name in names[index : index + 2]]
+            for index in range(0, len(names), 3):
+                buttons = [self.feature_button(name, editable) for name in names[index : index + 3]]
                 group.add_item(discord.ui.ActionRow(*buttons))
             self.add_item(group)
         preset = discord.ui.Select(
@@ -186,7 +195,7 @@ class FeatureControls(PanelAccess, discord.ui.LayoutView):
         self.add_item(navigation)
 
     def feature_button(self, feature, editable):
-        enabled = self.current["settings"][feature]["enabled"]
+        enabled = self.current["settings"].get(feature, DEFAULTS[feature])["enabled"]
         button = discord.ui.Button(
             label=f"{FEATURES[feature]} · {'On' if enabled else 'Off'}",
             style=discord.ButtonStyle.success if enabled else discord.ButtonStyle.secondary,
