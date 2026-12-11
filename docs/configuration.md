@@ -90,6 +90,7 @@ Every feature has an `enabled` switch. The following are the remaining defaults;
 | `feedback` | Yes | `detail=full`, `delivery=public` |
 | `turns` | Yes | `first=0`, `structure=message` |
 | `inactivity` | Yes | `hours=24` |
+| `chess_clock` | No | `initial_minutes=15`, `increment_seconds=30` |
 | `reminders` | Yes | `before_hours=2`, `delivery=channel` |
 | `limits` | No | `rounds=10`, `messages=100`, `characters=4000` |
 | `reactions` | Yes | `allowed=[]` |
@@ -109,11 +110,14 @@ counts must be positive. Research depth is at most 10, correction confidence is
 200 characters each. Enum choices come from `settings.ENUMS` and appear in menus.
 
 Disabling research disables corrections. Disabling judging disables ranked play.
-Enabled reminders must precede the response window. `ranked-v1` requires its
-shared judging, coaching, live-score, turn, inactivity and limit settings.
+Enabling `chess_clock` requires `turns.enabled=true` and disables per-turn
+`inactivity` (`initial_minutes` is 1–10000; `increment_seconds` is 0–3600).
+Enabled reminders must precede the response window when `inactivity` is enabled.
+`ranked-v1` requires its shared judging, coaching, live-score, turn, inactivity,
+chess-clock (`enabled=false`) and limit settings.
 
-Built-in presets are casual, ranked, research-off and coaching. Presets replace
-feature settings; ranked enables the default limits. The server can save up to
-20 presets with names of 1–40 characters. Presets remain available for server
-defaults and legacy challenge negotiation. For new match behavior, see
+Built-in presets are casual, ranked, research-off, coaching and chess-clock.
+Presets replace feature settings; ranked enables the default limits. The server
+can save up to 20 presets with names of 1–40 characters. Presets remain available
+for server defaults and legacy challenge negotiation. For new match behavior, see
 [matches](matches.md); provider selection is covered in [AI services](ai-services.md).

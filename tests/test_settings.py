@@ -14,7 +14,7 @@ from argument_arena.settings import (
 
 def test_complete_materialized_settings_and_independent_research():
     settings = match_settings({"research": {"enabled": False}, "claims": {"enabled": False}})
-    assert len(settings) == 20 and all(type(v["enabled"]) is bool for v in settings.values())
+    assert len(settings) == 21 and all(type(v["enabled"]) is bool for v in settings.values())
     assert not settings["corrections"]["enabled"]
     assert settings["on_demand"]["enabled"]
     assert settings["inactivity"]["hours"] == 24
@@ -40,6 +40,9 @@ def test_complete_materialized_settings_and_independent_research():
         {"judging": {"rubric": "invented"}},
         {"reactions": {"allowed": [123]}},
         {"ranked": {"enabled": True}},
+        {"chess_clock": {"enabled": True, "initial_minutes": 0}},
+        {"chess_clock": {"enabled": True, "increment_seconds": 3601}},
+        {"chess_clock": {"enabled": True}, "turns": {"enabled": False}},
     ],
 )
 def test_invalid_settings_are_rejected(patch):
@@ -60,9 +63,25 @@ def test_every_optional_feature_can_be_controlled(feature):
 def test_ranked_preset_and_dependency_normalization():
     ranked = match_settings(ranked_settings())
     assert ranked["ranked"]["enabled"]
+    assert not ranked["chess_clock"]["enabled"]
     assert not match_settings({"judging": {"enabled": False}}, ranked)["ranked"]["enabled"]
     with pytest.raises(ArenaError, match="shared"):
         match_settings({"coaching": {"enabled": True}}, ranked)
+    with pytest.raises(ArenaError, match="shared"):
+        match_settings({"chess_clock": {"enabled": True}}, ranked)
+
+
+def test_chess_clock_supersedes_inactivity_and_skips_reminder_window_check():
+    settings = match_settings(
+        {
+            "chess_clock": {"enabled": True, "initial_minutes": 5, "increment_seconds": 15},
+            "inactivity": {"enabled": True, "hours": 1},
+            "reminders": {"enabled": True, "before_hours": 2},
+        }
+    )
+    assert settings["chess_clock"]["enabled"]
+    assert not settings["inactivity"]["enabled"]
+    assert "chess-clock" in server_defaults()["presets"]
 
 
 @pytest.mark.parametrize(

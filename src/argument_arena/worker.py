@@ -1,6 +1,7 @@
 """Single supervised durable worker. Fatal storage errors fail readiness and stop the process."""
 
 import asyncio
+import json
 import logging
 
 import discord
@@ -25,7 +26,22 @@ class Worker:
     async def run(self):
         while True:
             await self.once()
-            await asyncio.sleep(15)
+            await asyncio.sleep(await self._sleep_seconds())
+
+    async def _sleep_seconds(self):
+        now = self.arena.clock()
+        next_due = None
+        async with self.repo.unit() as unit:
+            for row in await unit.rows("SELECT data FROM matches WHERE state='active'"):
+                match = json.loads(row["data"])
+                cc = match["settings"].get("chess_clock")
+                deadline = match.get("deadline")
+                if cc and cc.get("enabled") and deadline is not None:
+                    if next_due is None or deadline < next_due:
+                        next_due = deadline
+        if next_due is None:
+            return 15
+        return min(15, max(1, next_due - now))
 
     async def once(self):
         connected = self.client.gateway_ready and self.client.is_ready()
