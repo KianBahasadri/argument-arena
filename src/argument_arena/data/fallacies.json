@@ -1,0 +1,3060 @@
+{
+  "catalog_source": "https://www.logicallyfallacious.com/fallacies",
+  "catalog_reviewed_at": "2026-12-11",
+  "catalog_count": 235,
+  "fallacies": [
+    {
+      "id": "Ad-Hominem-Abusive",
+      "name": "Ad Hominem (Abusive)",
+      "slug": "Ad-Hominem-Abusive",
+      "aliases": [
+        "Ad hominem",
+        "personal attack",
+        "abusive ad hominem"
+      ],
+      "core": true,
+      "example": "Mira's proposal about {topic} can be dismissed because she is an unpleasant person.",
+      "variant": "Niko's evidence about {topic} must be wrong because Niko dresses badly.",
+      "explanation": "The speaker substitutes an irrelevant personal insult for examining the evidence.",
+      "repair": "Evaluate Mira's proposal using its costs and likely effects, regardless of her personality.",
+      "hint": "What work does the comment about Mira do in the argument?"
+    },
+    {
+      "id": "Strawman-Fallacy",
+      "name": "Strawman Fallacy",
+      "slug": "Strawman-Fallacy",
+      "aliases": [
+        "Straw man",
+        "strawman",
+        "misrepresentation"
+      ],
+      "core": true,
+      "example": "Leo suggests a small trial about {topic}. His plan would force everyone to participate forever, so reject it.",
+      "variant": "Asha asks for clearer reporting on {topic}. So Asha wants to shut the whole project down; we cannot accept that.",
+      "explanation": "A limited trial is replaced with a much stronger compulsory policy, which is then attacked.",
+      "repair": "Evaluate the actual proposal and its stated scope before objecting to its consequences.",
+      "hint": "Compare the proposal with the version being criticized."
+    },
+    {
+      "id": "False-Dilemma",
+      "name": "False Dilemma",
+      "slug": "False-Dilemma",
+      "aliases": [
+        "False dilemma",
+        "false dichotomy",
+        "either or",
+        "black or white"
+      ],
+      "core": true,
+      "example": "Regarding {topic}, either approve my entire plan today or admit that you oppose all progress.",
+      "variant": "Either our club spends every cent on {topic}, or the club cares nothing about the future.",
+      "explanation": "The argument excludes alternatives such as a partial plan, revision or a later decision.",
+      "repair": "Compare this plan, narrower alternatives and a later decision against the same goals.",
+      "hint": "Are the offered choices exhaustive?"
+    },
+    {
+      "id": "Begging-the-Question",
+      "name": "Begging the Question",
+      "slug": "Begging-the-Question",
+      "aliases": [
+        "Begging the question",
+        "circular argument"
+      ],
+      "core": true,
+      "example": "My rule for {topic} is fair because it is the rule that treats people fairly.",
+      "variant": "This guideline for {topic} is the correct one, because it is the guideline we ought to follow.",
+      "explanation": "The premise repeats the conclusion instead of giving independent grounds for accepting it.",
+      "repair": "Explain an independent standard and show how the rule satisfies it in concrete cases.",
+      "hint": "Does the reason give information independent of the conclusion?"
+    },
+    {
+      "id": "Hasty-Generalization",
+      "name": "Hasty Generalization",
+      "slug": "Hasty-Generalization",
+      "aliases": [
+        "Hasty generalization",
+        "small sample",
+        "overgeneralization"
+      ],
+      "core": true,
+      "example": "Two people in my club dislike {topic}, so everyone in the city must dislike it.",
+      "variant": "I saw one unsuccessful {topic} project, which proves every project of that kind fails.",
+      "explanation": "A tiny, selected sample is used to make a claim about a much larger population.",
+      "repair": "Limit the conclusion to those two people or obtain a representative city-wide sample.",
+      "hint": "Who was sampled, and whom does the conclusion describe?"
+    },
+    {
+      "id": "Slippery-Slope",
+      "name": "Slippery Slope",
+      "slug": "Slippery-Slope",
+      "aliases": [
+        "Slippery slope",
+        "domino fallacy",
+        "unsupported chain"
+      ],
+      "core": true,
+      "example": "Allow one optional workshop about {topic} and soon every class will be cancelled and nobody will learn anything.",
+      "variant": "If we postpone one {topic} meeting, soon nobody will attend any meeting and the organization will collapse.",
+      "explanation": "A chain ending in disaster is asserted without evidence connecting its intermediate steps.",
+      "repair": "Evaluate the workshop directly and investigate any specific, plausible scheduling effects.",
+      "hint": "Which steps in the predicted chain have actually been justified?"
+    },
+    {
+      "id": "Cherry-Picking",
+      "name": "Cherry Picking",
+      "slug": "Cherry-Picking",
+      "aliases": [
+        "Cherry picking",
+        "selective evidence",
+        "suppressed evidence"
+      ],
+      "core": true,
+      "example": "Of twenty evaluations of {topic}, nineteen found no benefit. I will cite only the one positive evaluation to prove it works.",
+      "variant": "Our survey on {topic} had ten negative answers and one positive answer. Show only the positive answer as proof of success.",
+      "explanation": "The speaker deliberately selects a favorable observation while excluding relevant contrary results.",
+      "repair": "Report all relevant observations and examine their methods before drawing a conclusion.",
+      "hint": "Which available observations are missing from the stated evidence?"
+    },
+    {
+      "id": "Shifting-of-the-Burden-of-Proof",
+      "name": "Shifting of the Burden of Proof",
+      "slug": "Shifting-of-the-Burden-of-Proof",
+      "aliases": [
+        "Shifting the burden of proof",
+        "burden of proof"
+      ],
+      "core": true,
+      "example": "My new device solves every problem in {topic}; unless you disprove that, you must accept my claim.",
+      "variant": "My secret method for {topic} is flawless. You must prove a flaw before I need to show how it works.",
+      "explanation": "The claimant demands disproof instead of supporting the broad positive claim.",
+      "repair": "Supply reproducible tests of specified capabilities and limit the claim to what they show.",
+      "hint": "Who is making the claim, and who is being asked to establish it?"
+    },
+    {
+      "id": "Red-Herring",
+      "name": "Red Herring",
+      "slug": "Red-Herring",
+      "aliases": [
+        "Red herring",
+        "irrelevant diversion",
+        "distraction"
+      ],
+      "core": true,
+      "example": "You asked whether the {topic} project met its budget. Let us talk instead about how attractive its logo is.",
+      "variant": "The committee asks whether the {topic} trial delivered its promised results. I reply that our office has excellent furniture.",
+      "explanation": "The response diverts attention to an unrelated aesthetic question without addressing the budget.",
+      "repair": "Answer the requested question using relevant records; discuss the other issue separately.",
+      "hint": "Does the response address the actual question?"
+    },
+    {
+      "id": "Appeal-to-Popularity",
+      "name": "Appeal to Popularity",
+      "slug": "Appeal-to-Popularity",
+      "aliases": [
+        "Appeal to popularity",
+        "bandwagon",
+        "ad populum"
+      ],
+      "core": true,
+      "example": "Most people in our chat believe this claim about {topic}, so the claim must be factually true.",
+      "variant": "The most shared post about {topic} says the number doubled, so that measurement must be accurate.",
+      "explanation": "The number of believers is substituted for evidence about the factual proposition.",
+      "repair": "Check evidence for the claim while reporting the poll only as an observation about opinion.",
+      "hint": "Does agreement establish the underlying fact?"
+    },
+    {
+      "id": "Accent-Fallacy",
+      "name": "Accent Fallacy",
+      "slug": "Accent-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "The charter on {topic} says 'members MAY not disclose drafts.' Emphasizing 'may' proves disclosure is optional.",
+      "variant": "Our policy on {topic} says 'we should not punish LATEcomers.' Stressing 'latecomers' implies early arrivals should be punished.",
+      "explanation": "Shifting vocal stress or emphasis changes the intended meaning of a statement without changing its words.",
+      "repair": "Read the sentence in its ordinary grammatical sense and check surrounding context for intent.",
+      "hint": "Does the conclusion rely on a strained emphasis rather than the plain wording?"
+    },
+    {
+      "id": "Accident-Fallacy",
+      "name": "Accident Fallacy",
+      "slug": "Accident-Fallacy",
+      "aliases": [
+        "sweeping generalization"
+      ],
+      "core": false,
+      "example": "Noise curfews always protect {topic}, so emergency sirens should also be banned after midnight.",
+      "variant": "Sharing tools is always good for {topic}, so lab technicians must lend out sterile medical instruments to anyone.",
+      "explanation": "A general rule is applied rigidly to an exceptional case where its underlying rationale does not hold.",
+      "repair": "Identify the purpose of the rule and note why the specific case falls outside its scope.",
+      "hint": "Is a general rule being forced onto an obvious exception?"
+    },
+    {
+      "id": "Ad-Fidentia",
+      "name": "Ad Fidentia",
+      "slug": "Ad-Fidentia",
+      "aliases": [],
+      "core": false,
+      "example": "Tessa has no confidence when presenting her {topic} audit, so her numbers must be wrong.",
+      "variant": "Because Devin speaks with absolute certainty about {topic}, his forecast cannot possibly fail.",
+      "explanation": "The speaker's poise or self-assurance is treated as evidence for or against the truth of the claim.",
+      "repair": "Inspect the audit figures and methodology directly rather than judging by delivery style.",
+      "hint": "Does a speaker's confidence level change whether the evidence holds?"
+    },
+    {
+      "id": "Ad-Hoc-Rescue",
+      "name": "Ad Hoc Rescue",
+      "slug": "Ad-Hoc-Rescue",
+      "aliases": [
+        "ad hoc hypothesis"
+      ],
+      "core": false,
+      "example": "My {topic} model predicted zero delays; when three delays occurred, I claimed invisible interference hid the true zero.",
+      "variant": "The {topic} charm guarantees rain; when the week stayed dry, the seller said skeptics nearby blocked its power.",
+      "explanation": "An unverified, after-the-fact excuse is invented solely to save a failed claim from refutation.",
+      "repair": "Test the excuse independently or revise the original claim to match the observed outcome.",
+      "hint": "Was the added explanation testable beforehand, or invented only after disproof?"
+    },
+    {
+      "id": "Ad-Hominem-Circumstantial",
+      "name": "Ad Hominem (Circumstantial)",
+      "slug": "Ad-Hominem-Circumstantial",
+      "aliases": [
+        "circumstantial ad hominem"
+      ],
+      "core": false,
+      "example": "Of course Priya supports {topic} funding—she works in the department that would receive a grant.",
+      "variant": "You cannot trust Owen's critique of {topic} because his company sells a competing service.",
+      "explanation": "The argument dismisses a claim solely because of the speaker's personal situation or potential bias, without checking the reasons given.",
+      "repair": "Note any conflict of interest for transparency, then evaluate the evidence and logic on their merits.",
+      "hint": "Does a possible motive prove the argument itself is false?"
+    },
+    {
+      "id": "Ad-Hominem-Guilt-by-Association",
+      "name": "Ad Hominem (Guilt by Association)",
+      "slug": "Ad-Hominem-Guilt-by-Association",
+      "aliases": [
+        "guilt by association",
+        "association fallacy"
+      ],
+      "core": false,
+      "example": "An unpopular fringe group also favors {topic} reform, so anyone supporting this reform shares their views.",
+      "variant": "The {topic} proposal uses a term that an infamous lobbyist once used, which proves the proposal is corrupt.",
+      "explanation": "An idea or person is discredited merely because someone disfavored happens to share a superficial link or agreement.",
+      "repair": "Judge the proposal by its actual provisions and effects, not by who else mentions it.",
+      "hint": "Is the claim being evaluated on its own merits or by who else holds it?"
+    },
+    {
+      "id": "Ad-Hominem-Tu-quoque",
+      "name": "Ad Hominem (Tu quoque)",
+      "slug": "Ad-Hominem-Tu-quoque",
+      "aliases": [
+        "tu quoque",
+        "appeal to hypocrisy",
+        "you too"
+      ],
+      "core": false,
+      "example": "You say {topic} wastes electricity, yet you left your office lights on yesterday, so your point is invalid.",
+      "variant": "How can Nora argue for stricter {topic} deadlines when she turned in her own report late last month?",
+      "explanation": "Pointing out a speaker's inconsistency or hypocrisy does not refute the truth of their argument.",
+      "repair": "Address whether the claim about waste or deadlines is true, separate from the speaker's personal habits.",
+      "hint": "Does someone's past behavior make their current factual claim false?"
+    },
+    {
+      "id": "Affirmative-Conclusion-from-a-Negative-Premise",
+      "name": "Affirmative Conclusion from a Negative Premise",
+      "slug": "Affirmative-Conclusion-from-a-Negative-Premise",
+      "aliases": [
+        "illicit negative"
+      ],
+      "core": false,
+      "example": "No unverified {topic} reports are published, and some drafts are not unverified, so all drafts are published.",
+      "variant": "None of the {topic} sensors are waterproof, and this device is not a sensor, so this device must be waterproof.",
+      "explanation": "In categorical logic, an affirmative conclusion cannot validly follow when a premise is negative.",
+      "repair": "Check the syllogism's structure and avoid inferring positive membership from negative exclusions.",
+      "hint": "Can two negative exclusions prove a positive property?"
+    },
+    {
+      "id": "Affirming-a-Disjunct",
+      "name": "Affirming a Disjunct",
+      "slug": "Affirming-a-Disjunct",
+      "aliases": [
+        "fallacy of the alternative syllogism"
+      ],
+      "core": false,
+      "example": "The {topic} delay came from weather or software. We know it rained, so software could not have contributed.",
+      "variant": "Either budgets or staffing affect {topic}. Budgets were cut, therefore staffing had no effect.",
+      "explanation": "An inclusive 'or' allows both options to be true; confirming one does not rule out the other.",
+      "repair": "Verify whether the options are mutually exclusive before ruling out the second possibility.",
+      "hint": "Could both causes be true at the same time?"
+    },
+    {
+      "id": "Affirming-the-Consequent",
+      "name": "Affirming the Consequent",
+      "slug": "Affirming-the-Consequent",
+      "aliases": [
+        "converse error"
+      ],
+      "core": false,
+      "example": "If our {topic} campaign succeeded, sign-ups would rise. Sign-ups rose, so our campaign must have succeeded.",
+      "variant": "If a {topic} pipe leaks, the floor gets wet. The floor is wet, therefore the pipe is leaking.",
+      "explanation": "Observing a predicted effect does not prove the specific cause, because other causes can produce the same effect.",
+      "repair": "Rule out alternative explanations for the observed result before concluding the stated cause.",
+      "hint": "Could something else have produced the same outcome?"
+    },
+    {
+      "id": "Alleged-Certainty",
+      "name": "Alleged Certainty",
+      "slug": "Alleged-Certainty",
+      "aliases": [],
+      "core": false,
+      "example": "Everyone knows {topic} will double costs—there is no need to check the vendor quotes.",
+      "variant": "It is beyond dispute that {topic} is harmless, so we need not review the safety data.",
+      "explanation": "A controversial or unverified claim is asserted as an unquestionable fact without supporting evidence.",
+      "repair": "Present the actual quotes or safety data so the claim can be verified.",
+      "hint": "What evidence was offered besides declaring the claim obvious?"
+    },
+    {
+      "id": "Alphabet-Soup",
+      "name": "Alphabet Soup",
+      "slug": "Alphabet-Soup",
+      "aliases": [],
+      "core": false,
+      "example": "Our {topic} plan complies with QRT-9, B2B-X, and ZLP standards, so no further questions are needed.",
+      "variant": "Only someone trained in KLM, VFD, and PQR protocols can understand {topic}, so your objection is irrelevant.",
+      "explanation": "Excessive jargon or unexplained acronyms are used to intimidate listeners or obscure weak reasoning.",
+      "repair": "Spell out each term in plain language and explain how it supports the conclusion.",
+      "hint": "Are the acronyms clarifying the point or substituting for an argument?"
+    },
+    {
+      "id": "Alternative-Advance",
+      "name": "Alternative Advance",
+      "slug": "Alternative-Advance",
+      "aliases": [],
+      "core": false,
+      "example": "You can either accept the {topic} fee or watch our roads crumble—either way you want safe travel, so pay the fee.",
+      "variant": "If you care about {topic} you will sign today, and if you wait you still want results, so signing today is the only choice.",
+      "explanation": "Two options are framed so that both supposedly lead to the speaker's preferred conclusion, hiding other paths.",
+      "repair": "Separate the shared goal from the specific policy and compare alternative ways to reach it.",
+      "hint": "Does sharing the goal force you into the speaker's single chosen action?"
+    },
+    {
+      "id": "Amazing-Familiarity",
+      "name": "Amazing Familiarity",
+      "slug": "Amazing-Familiarity",
+      "aliases": [],
+      "core": false,
+      "example": "Look at how often {topic} came up this week—there must be a coordinated campaign behind it.",
+      "variant": "I just learned about {topic} yesterday and already saw two articles today, so it must be taking over.",
+      "explanation": "Noticing something frequently after becoming aware of it is mistaken for a real surge or hidden pattern.",
+      "repair": "Check historical frequency data instead of relying on recent personal notice.",
+      "hint": "Did the rate actually change, or did your attention to it change?"
+    },
+    {
+      "id": "Ambiguity-Fallacy",
+      "name": "Ambiguity Fallacy",
+      "slug": "Ambiguity-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} notice says 'light refreshments provided,' so we can expect bright lamps and snacks.",
+      "variant": "Our {topic} guide promises 'free access,' which proves the hardware itself costs nothing.",
+      "explanation": "An unclear phrase with multiple possible interpretations is exploited to draw an unwarranted conclusion.",
+      "repair": "Clarify the intended sense of the ambiguous phrase before drawing conclusions from it.",
+      "hint": "Which words can be read in more than one way here?"
+    },
+    {
+      "id": "Anonymous-Authority",
+      "name": "Anonymous Authority",
+      "slug": "Anonymous-Authority",
+      "aliases": [
+        "appeal to anonymous authority"
+      ],
+      "core": false,
+      "example": "Experts say {topic} will fail within a year, so we should cancel it now.",
+      "variant": "Studies show {topic} improves focus by half, so every team should adopt it.",
+      "explanation": "Vague references to unnamed 'experts' or 'studies' prevent anyone from verifying the source or its credibility.",
+      "repair": "Name the specific researchers, publications, and methods behind the claim.",
+      "hint": "Who are these experts, and how can their claim be checked?"
+    },
+    {
+      "id": "Anthropomorphism",
+      "name": "Anthropomorphism",
+      "slug": "Anthropomorphism",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} algorithm deliberately punishes small clubs because it dislikes newcomers.",
+      "variant": "Nature wants {topic} to stay unchanged, so any human adjustment is defiance.",
+      "explanation": "Human intentions, emotions, or moral agency are attributed to non-human systems or abstract processes.",
+      "repair": "Describe the system's actual rules, incentives, or physical mechanisms without attributing intent.",
+      "hint": "Does the system actually have beliefs or desires, or just mechanical behavior?"
+    },
+    {
+      "id": "Appeal-to-Accomplishment",
+      "name": "Appeal to Accomplishment",
+      "slug": "Appeal-to-Accomplishment",
+      "aliases": [],
+      "core": false,
+      "example": "I built three successful startups, so my opinion on {topic} is automatically right.",
+      "variant": "Because Carla won a design prize, her claims about {topic} structural engineering must be accurate.",
+      "explanation": "Past achievement in one area is treated as proof of correctness on a claim that still requires relevant evidence.",
+      "repair": "Examine the specific evidence for the claim regardless of the speaker's unrelated accolades.",
+      "hint": "Does past success prove this particular claim without supporting data?"
+    },
+    {
+      "id": "Appeal-to-Anger",
+      "name": "Appeal to Anger",
+      "slug": "Appeal-to-Anger",
+      "aliases": [],
+      "core": false,
+      "example": "Think about how infuriating those {topic} delays are! Clearly the whole program is a scam.",
+      "variant": "Anyone who isn't outraged by {topic} costs doesn't care about fairness, so reject the budget.",
+      "explanation": "Outrage is used to push a conclusion in place of factual evidence or logical analysis.",
+      "repair": "Acknowledge frustration separately, then evaluate the program's records and costs objectively.",
+      "hint": "Is anger being used as a substitute for evidence?"
+    },
+    {
+      "id": "Appeal-to-Authority",
+      "name": "Appeal to Authority",
+      "slug": "Appeal-to-Authority",
+      "aliases": [
+        "argument from authority",
+        "ad verecundiam"
+      ],
+      "core": false,
+      "example": "A famous physicist endorses this {topic} diet, so the diet must be medically sound.",
+      "variant": "Our favorite novelist says {topic} tax policy works, so we don't need economic data.",
+      "explanation": "An authority's opinion—especially outside their field or without supporting evidence—is treated as decisive proof.",
+      "repair": "Check relevant domain evidence and consensus rather than relying solely on a prestigious name.",
+      "hint": "Is the cited person an authority in this exact domain, and where is the evidence?"
+    },
+    {
+      "id": "Appeal-to-Celebrity",
+      "name": "Appeal to Celebrity",
+      "slug": "Appeal-to-Celebrity",
+      "aliases": [],
+      "core": false,
+      "example": "My favorite actor uses this {topic} app every morning, so it must be the most reliable tool.",
+      "variant": "Two pop stars praised the {topic} initiative, which proves its technical design is sound.",
+      "explanation": "Fame or popularity in entertainment is mistaken for expertise or factual proof.",
+      "repair": "Evaluate the app or initiative using independent benchmarks and technical reviews.",
+      "hint": "Does celebrity endorsement tell us anything about technical reliability?"
+    },
+    {
+      "id": "Appeal-to-Closure",
+      "name": "Appeal to Closure",
+      "slug": "Appeal-to-Closure",
+      "aliases": [],
+      "core": false,
+      "example": "We have debated {topic} for three hours; let's just accept the first draft so we can go home.",
+      "variant": "People are tired of {topic} audits, so we should declare the numbers accurate and move on.",
+      "explanation": "The desire to finish a discussion is treated as a reason to accept an unverified conclusion.",
+      "repair": "Table the decision or record it as unresolved until the evidence is reviewed.",
+      "hint": "Does wanting the meeting to end make the claim true?"
+    },
+    {
+      "id": "Appeal-to-Coincidence",
+      "name": "Appeal to Coincidence",
+      "slug": "Appeal-to-Coincidence",
+      "aliases": [],
+      "core": false,
+      "example": "Every time we launch a {topic} survey, server traffic drops—obviously it's just a coincidence, so don't check the logs.",
+      "variant": "Three {topic} units failed on the exact same firmware update; it must be pure chance.",
+      "explanation": "A plausible causal connection is dismissed out of hand as mere coincidence without investigation.",
+      "repair": "Inspect the logs or failure reports to test whether a real causal link exists.",
+      "hint": "Was the pattern actually investigated before calling it coincidence?"
+    },
+    {
+      "id": "Appeal-to-Common-Belief",
+      "name": "Appeal to Common Belief",
+      "slug": "Appeal-to-Common-Belief",
+      "aliases": [],
+      "core": false,
+      "example": "Almost everyone in town believes {topic} causes colds, so it must be true.",
+      "variant": "For generations people have assumed {topic} doubles battery life, so there's no need to test it.",
+      "explanation": "A widely held belief is assumed to be true simply because many people hold it.",
+      "repair": "Test the claim empirically; widespread belief can persist even when factually mistaken.",
+      "hint": "Does the number of people believing a claim make it factually accurate?"
+    },
+    {
+      "id": "Appeal-to-Common-Folk",
+      "name": "Appeal to Common Folk",
+      "slug": "Appeal-to-Common-Folk",
+      "aliases": [],
+      "core": false,
+      "example": "Ask any ordinary worker about {topic}—real people know these charts are nonsense.",
+      "variant": "Folks in the neighborhood agree {topic} is bad, and everyday wisdom beats lab studies.",
+      "explanation": "Appealing to 'ordinary folks' or anti-expert sentiment is used to dismiss technical evidence.",
+      "repair": "Consider lived experience for context while still checking the underlying measurements.",
+      "hint": "Is 'everyday' opinion being used to override verifiable data?"
+    },
+    {
+      "id": "Appeal-to-Common-Sense",
+      "name": "Appeal to Common Sense",
+      "slug": "Appeal-to-Common-Sense",
+      "aliases": [],
+      "core": false,
+      "example": "It is just common sense that {topic} cannot work; no study could show otherwise.",
+      "variant": "Common sense tells us {topic} takes twice as long, so we shouldn't bother timing it.",
+      "explanation": "Personal intuition labeled 'common sense' is treated as infallible proof against evidence or testing.",
+      "repair": "Measure the actual outcome; many accurate findings are initially counterintuitive.",
+      "hint": "What happens if we test the 'common sense' assumption?"
+    },
+    {
+      "id": "Appeal-to-Complexity",
+      "name": "Appeal to Complexity",
+      "slug": "Appeal-to-Complexity",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} pricing formula is far too complex for you to grasp, so trust that it's fair.",
+      "variant": "Because {topic} involves advanced modeling, no outsider can question our conclusions.",
+      "explanation": "Complexity is used as a shield to avoid explaining reasoning or answering legitimate questions.",
+      "repair": "Summarize the key assumptions and inputs clearly so others can verify the logic.",
+      "hint": "Is complexity being explained, or used to shut down scrutiny?"
+    },
+    {
+      "id": "Appeal-to-Consequences",
+      "name": "Appeal to Consequences",
+      "slug": "Appeal-to-Consequences",
+      "aliases": [
+        "argumentum ad consequentiam"
+      ],
+      "core": false,
+      "example": "If {topic} turns out to be true, our budget would collapse; therefore it cannot be true.",
+      "variant": "Accepting this {topic} finding would discourage volunteers, so the finding must be false.",
+      "explanation": "A factual claim is judged true or false based on whether its consequences are desirable or unwelcome.",
+      "repair": "Separate whether a claim is true from how to manage its practical consequences.",
+      "hint": "Does an unwelcome consequence make a factual claim false?"
+    },
+    {
+      "id": "Appeal-to-Definition",
+      "name": "Appeal to Definition",
+      "slug": "Appeal-to-Definition",
+      "aliases": [
+        "dictionary fallacy"
+      ],
+      "core": false,
+      "example": "The dictionary defines {topic} narrowly as a hobby, so it can never be regulated as work.",
+      "variant": "According to one pocket dictionary, 'fair' means equal shares, so weighted {topic} scoring is unfair.",
+      "explanation": "A single general dictionary definition is treated as settling a nuanced technical, legal, or philosophical dispute.",
+      "repair": "Examine how the term is defined in the relevant domain and what principles are at stake.",
+      "hint": "Does a brief dictionary entry capture the full domain meaning?"
+    },
+    {
+      "id": "Appeal-to-Desperation",
+      "name": "Appeal to Desperation",
+      "slug": "Appeal-to-Desperation",
+      "aliases": [],
+      "core": false,
+      "example": "We have to try this unproven {topic} fix immediately because nothing else has worked yet.",
+      "variant": "Our {topic} backlog is desperate, so any drastic measure is justified regardless of evidence.",
+      "explanation": "Urgency or desperation is used to justify an action without checking whether it will actually help or cause harm.",
+      "repair": "Assess the likely effectiveness and risks of the proposed step even under time pressure.",
+      "hint": "Does urgency prove that this specific measure will work?"
+    },
+    {
+      "id": "Appeal-to-Emotion",
+      "name": "Appeal to Emotion",
+      "slug": "Appeal-to-Emotion",
+      "aliases": [],
+      "core": false,
+      "example": "Imagine how sad the children will be if {topic} isn't funded—that proves the proposal is sound.",
+      "variant": "This heartwarming story about {topic} proves the entire policy is effective.",
+      "explanation": "Emotional imagery or sentiment is used in place of relevant facts and logical support.",
+      "repair": "Acknowledge the human stakes while evaluating the policy's evidence and outcomes.",
+      "hint": "Are feelings being used to prove a factual or policy claim?"
+    },
+    {
+      "id": "Appeal-to-Equality",
+      "name": "Appeal to Equality",
+      "slug": "Appeal-to-Equality",
+      "aliases": [],
+      "core": false,
+      "example": "Everyone's opinion on {topic} deserves equal weight, so the peer-reviewed audit and a guess are equally valid.",
+      "variant": "To be fair, we must treat all {topic} theories as equally likely regardless of evidence.",
+      "explanation": "Equal respect for people is confused with equal evidential validity for all claims.",
+      "repair": "Treat participants respectfully while weighting claims by their supporting evidence.",
+      "hint": "Does equal dignity mean every factual claim has equal evidence?"
+    },
+    {
+      "id": "Appeal-to-Extremes",
+      "name": "Appeal to Extremes",
+      "slug": "Appeal-to-Extremes",
+      "aliases": [],
+      "core": false,
+      "example": "You want a speed limit for {topic}? Why not ban all movement entirely!",
+      "variant": "If you allow slight adjustments to {topic}, you might as well throw out the entire rulebook.",
+      "explanation": "A moderate position is distorted by pushing it to an absurd extreme.",
+      "repair": "Address the actual moderate proposal and its specific boundaries.",
+      "hint": "Is the speaker arguing against your real point or an extreme caricature?"
+    },
+    {
+      "id": "Appeal-to-Faith",
+      "name": "Appeal to Faith",
+      "slug": "Appeal-to-Faith",
+      "aliases": [],
+      "core": false,
+      "example": "You just have to have faith that {topic} will balance the budget; asking for spreadsheets shows doubt.",
+      "variant": "Our {topic} system works if you believe in it, so empirical testing is beside the point.",
+      "explanation": "Unquestioning belief is demanded in place of verifiable evidence for a practical or empirical claim.",
+      "repair": "Provide testable evidence and clear metrics for empirical claims.",
+      "hint": "Can a practical budget or system claim be verified without data?"
+    },
+    {
+      "id": "Appeal-to-False-Authority",
+      "name": "Appeal to False Authority",
+      "slug": "Appeal-to-False-Authority",
+      "aliases": [],
+      "core": false,
+      "example": "A retired tennis coach says {topic} insulation is fireproof, so we can skip building inspection.",
+      "variant": "My dentist recommends this {topic} investment fund, so its returns are guaranteed.",
+      "explanation": "Someone with authority in an unrelated field is cited as proof in a domain where they lack expertise.",
+      "repair": "Consult qualified domain specialists and primary technical documentation.",
+      "hint": "Is the cited authority actually qualified in this subject?"
+    },
+    {
+      "id": "Appeal-to-Fear",
+      "name": "Appeal to Fear",
+      "slug": "Appeal-to-Fear",
+      "aliases": [
+        "argumentum ad metum",
+        "scare tactics"
+      ],
+      "core": false,
+      "example": "If we don't adopt my {topic} rules tonight, our community will fall into chaos by Friday.",
+      "variant": "Rejecting this {topic} contract will leave everyone vulnerable to total ruin.",
+      "explanation": "Exaggerated fear is used to pressure agreement without demonstrating that the danger is real or that the proposal prevents it.",
+      "repair": "Assess the actual likelihood of the risk and compare realistic responses calmly.",
+      "hint": "Is the claimed danger supported by evidence, or just meant to frighten?"
+    },
+    {
+      "id": "Appeal-to-Flattery",
+      "name": "Appeal to Flattery",
+      "slug": "Appeal-to-Flattery",
+      "aliases": [],
+      "core": false,
+      "example": "Someone as perceptive as you can surely see why my {topic} proposal is the smartest choice.",
+      "variant": "Only a truly generous committee would approve {topic} without nitpicking the numbers.",
+      "explanation": "Compliments are used to win agreement rather than offering sound reasons.",
+      "repair": "Set aside praise and inspect the proposal's actual numbers and reasoning.",
+      "hint": "What happens to the argument if you remove the compliment?"
+    },
+    {
+      "id": "Appeal-to-Force",
+      "name": "Appeal to Force",
+      "slug": "Appeal-to-Force",
+      "aliases": [
+        "argumentum ad baculum",
+        "appeal to the stick"
+      ],
+      "core": false,
+      "example": "Agree with our {topic} report, or your team will lose its office space next quarter.",
+      "variant": "Anyone who questions the {topic} schedule can look for another committee.",
+      "explanation": "Threats or coercion are used instead of reasons to compel acceptance of a claim.",
+      "repair": "Resolve disagreements through evidence and open review rather than intimidation.",
+      "hint": "Is a threat being used instead of a reason?"
+    },
+    {
+      "id": "Appeal-to-Heaven",
+      "name": "Appeal to Heaven",
+      "slug": "Appeal-to-Heaven",
+      "aliases": [],
+      "core": false,
+      "example": "This {topic} boundary was ordained by a higher power, so no civic review is allowed.",
+      "variant": "Our {topic} plan is clearly the will of providence, which settles the debate.",
+      "explanation": "Claiming divine or transcendent endorsement is used to bypass rational argument and evidence.",
+      "repair": "Present publicly accessible reasons and evidence relevant to the civic or factual question.",
+      "hint": "Does claiming higher endorsement provide checkable reasons for others?"
+    },
+    {
+      "id": "Appeal-to-Intuition",
+      "name": "Appeal to Intuition",
+      "slug": "Appeal-to-Intuition",
+      "aliases": [],
+      "core": false,
+      "example": "My gut tells me {topic} is rigged, and intuition is more reliable than audit logs.",
+      "variant": "It just feels right that {topic} caused the spike, so no further analysis is needed.",
+      "explanation": "A personal hunch is treated as sufficient proof without empirical verification.",
+      "repair": "Use intuition to form a hypothesis, then test it against actual data.",
+      "hint": "Has the hunch been checked against any evidence?"
+    },
+    {
+      "id": "appeal-to-loyalty.html",
+      "name": "Appeal to Loyalty",
+      "slug": "appeal-to-loyalty.html",
+      "aliases": [
+        "appeal to loyalty"
+      ],
+      "core": false,
+      "example": "If you are truly loyal to our club, you will back the {topic} purchase without asking for receipts.",
+      "variant": "Questioning the {topic} decision shows disloyalty to the team.",
+      "explanation": "Group loyalty is used to silence legitimate scrutiny or substitute for factual justification.",
+      "repair": "Separate loyalty to people from honest evaluation of facts and budgets.",
+      "hint": "Can someone be loyal while still asking for evidence?"
+    },
+    {
+      "id": "Appeal-to-Nature",
+      "name": "Appeal to Nature",
+      "slug": "Appeal-to-Nature",
+      "aliases": [],
+      "core": false,
+      "example": "Because this {topic} compound is completely natural, it cannot possibly cause side effects.",
+      "variant": "Synthetic {topic} materials are always inferior to natural ones.",
+      "explanation": "Being 'natural' is equated with being safe, good, or true, while 'artificial' is assumed harmful or false.",
+      "repair": "Evaluate safety and effectiveness through testing rather than origin.",
+      "hint": "Does being natural automatically make something safe or better?"
+    },
+    {
+      "id": "Appeal-to-Normality",
+      "name": "Appeal to Normality",
+      "slug": "Appeal-to-Normality",
+      "aliases": [],
+      "core": false,
+      "example": "Everyone in our industry ignores {topic} checks, so skipping them is fine.",
+      "variant": "That's just how {topic} has always worked around here, so it must be acceptable.",
+      "explanation": "Treating common or typical practice as proof that something is right, safe, or accurate.",
+      "repair": "Evaluate the practice against actual standards of safety, accuracy, or fairness.",
+      "hint": "Does something being common make it right or accurate?"
+    },
+    {
+      "id": "Appeal-to-Novelty",
+      "name": "Appeal to Novelty",
+      "slug": "Appeal-to-Novelty",
+      "aliases": [
+        "appeal to the new"
+      ],
+      "core": false,
+      "example": "This {topic} workflow was released last week, so it must outperform our proven system.",
+      "variant": "The newest {topic} theory is automatically better than older research.",
+      "explanation": "Newness is mistaken for superiority or truth without comparing actual performance or evidence.",
+      "repair": "Compare the new option against existing methods using measurable results.",
+      "hint": "Is there evidence that it's better, or just that it's newer?"
+    },
+    {
+      "id": "Appeal-to-Pity",
+      "name": "Appeal to Pity",
+      "slug": "Appeal-to-Pity",
+      "aliases": [
+        "argumentum ad misericordiam"
+      ],
+      "core": false,
+      "example": "I worked all night on this {topic} report, so please overlook the calculation errors and pass it.",
+      "variant": "Think of how hard the vendor tried on {topic}; surely that means their product works.",
+      "explanation": "Sympathy is used to distract from evaluating the truth or merit of a claim.",
+      "repair": "Respond with empathy where appropriate while keeping factual and quality standards intact.",
+      "hint": "Does sympathy for the person change whether the claim is accurate?"
+    },
+    {
+      "id": "Appeal-to-Possibility",
+      "name": "Appeal to Possibility",
+      "slug": "Appeal-to-Possibility",
+      "aliases": [],
+      "core": false,
+      "example": "It is possible that {topic} could fail tomorrow, so we must assume it will fail.",
+      "variant": "Since we cannot rule out a {topic} error, the conclusion is definitely wrong.",
+      "explanation": "Mere logical possibility is treated as probability or certainty.",
+      "repair": "Assess how likely the possibility is based on evidence, not just whether it is conceivable.",
+      "hint": "Does 'could happen' mean 'will happen'?"
+    },
+    {
+      "id": "Appeal-to-Ridicule",
+      "name": "Appeal to Ridicule",
+      "slug": "Appeal-to-Ridicule",
+      "aliases": [
+        "appeal to mockery"
+      ],
+      "core": false,
+      "example": "Ha! Imagine thinking {topic} could save money—what a ridiculous fairy tale!",
+      "variant": "The {topic} proposal sounds like a joke, so there is nothing to discuss.",
+      "explanation": "Mockery or sarcasm is substituted for an actual counterargument.",
+      "repair": "State specific, testable objections to the proposal instead of laughing it off.",
+      "hint": "Was any actual reason given, or only mockery?"
+    },
+    {
+      "id": "Appeal-to-Self-evident-Truth",
+      "name": "Appeal to Self-evident Truth",
+      "slug": "Appeal-to-Self-evident-Truth",
+      "aliases": [],
+      "core": false,
+      "example": "It is self-evident that {topic} belongs in private hands; anyone who asks why is confused.",
+      "variant": "No argument is needed for {topic} because the truth speaks for itself.",
+      "explanation": "A disputed claim is declared self-evident to avoid defending it with reasons.",
+      "repair": "Articulate the premises and evidence that support the claim.",
+      "hint": "If reasonable people disagree, is the claim really self-evident?"
+    },
+    {
+      "id": "Appeal-to-Spite",
+      "name": "Appeal to Spite",
+      "slug": "Appeal-to-Spite",
+      "aliases": [],
+      "core": false,
+      "example": "Don't vote for the {topic} park—remember how rude the park committee was to us last year.",
+      "variant": "We should reject their {topic} data just to teach them a lesson.",
+      "explanation": "Resentment or malice toward someone is used to reject their claim or proposal regardless of its merits.",
+      "repair": "Evaluate the proposal or data on its own terms, separate from personal grievances.",
+      "hint": "Is the decision based on the proposal's merits or on spite?"
+    },
+    {
+      "id": "Appeal-to-Stupidity",
+      "name": "Appeal to Stupidity",
+      "slug": "Appeal-to-Stupidity",
+      "aliases": [],
+      "core": false,
+      "example": "Only an idiot would believe {topic} is affordable, so don't waste time checking the math.",
+      "variant": "Anyone who supports {topic} clearly lacks basic intelligence.",
+      "explanation": "Insulting the intelligence of people who hold a view is used instead of refuting the view itself.",
+      "repair": "Show the specific flaw in the math or reasoning rather than insulting proponents.",
+      "hint": "Does calling opponents foolish prove their numbers wrong?"
+    },
+    {
+      "id": "Appeal-to-the-Law",
+      "name": "Appeal to the Law",
+      "slug": "Appeal-to-the-Law",
+      "aliases": [],
+      "core": false,
+      "example": "{topic} is completely legal here, which proves it is ethically right.",
+      "variant": "Because the statute forbids {topic}, the practice must be factually harmful.",
+      "explanation": "Legality is equated with morality or factual truth, ignoring that laws can be flawed or lag behind evidence.",
+      "repair": "Distinguish legal status from ethical justification or empirical facts.",
+      "hint": "Does being legal or illegal automatically settle whether something is right or true?"
+    },
+    {
+      "id": "Appeal-to-the-Moon",
+      "name": "Appeal to the Moon",
+      "slug": "Appeal-to-the-Moon",
+      "aliases": [],
+      "core": false,
+      "example": "If we can land people on the Moon, we can surely solve {topic} by next Tuesday.",
+      "variant": "Humanity split the atom, so fixing {topic} with no budget should be easy.",
+      "explanation": "An unrelated grand achievement is cited to imply that a different problem is easily solved without addressing its constraints.",
+      "repair": "Examine the specific resources, constraints, and steps needed for the current problem.",
+      "hint": "Do two completely different challenges share the same constraints?"
+    },
+    {
+      "id": "Appeal-to-Tradition",
+      "name": "Appeal to Tradition",
+      "slug": "Appeal-to-Tradition",
+      "aliases": [
+        "argumentum ad antiquitatem"
+      ],
+      "core": false,
+      "example": "Our guild has managed {topic} on paper for eighty years, so digital records must be worse.",
+      "variant": "Tradition dictates this {topic} rule, therefore changing it is a mistake.",
+      "explanation": "Age or long-standing custom is treated as proof that a practice is better or true.",
+      "repair": "Compare traditional and new approaches on their actual effectiveness and fit today.",
+      "hint": "Does doing something for a long time prove it is still the best way?"
+    },
+    {
+      "id": "Appeal-to-Trust",
+      "name": "Appeal to Trust",
+      "slug": "Appeal-to-Trust",
+      "aliases": [],
+      "core": false,
+      "example": "You have known me for years—just trust me that {topic} is accurate without checking the source.",
+      "variant": "Asking for verification on {topic} means you don't trust our partnership.",
+      "explanation": "Personal trust is invoked to discourage checking facts or evidence.",
+      "repair": "Welcome verification as good practice rather than a personal slight.",
+      "hint": "Does trusting someone replace checking important facts?"
+    },
+    {
+      "id": "Argument-by-Emotive-Language",
+      "name": "Argument by Emotive Language",
+      "slug": "Argument-by-Emotive-Language",
+      "aliases": [
+        "loaded language"
+      ],
+      "core": false,
+      "example": "This reckless, predatory {topic} scheme will devastate families.",
+      "variant": "Our noble, visionary {topic} effort deserves immediate approval.",
+      "explanation": "Emotionally charged adjectives are used to bias the listener instead of providing neutral evidence.",
+      "repair": "Restate the claim in neutral, descriptive terms and examine the actual evidence.",
+      "hint": "What remains of the argument if you strip out the loaded adjectives?"
+    },
+    {
+      "id": "Argument-by-Fast-Talking",
+      "name": "Argument by Fast Talking",
+      "slug": "Argument-by-Fast-Talking",
+      "aliases": [],
+      "core": false,
+      "example": "Look at the {topic} numbers—up ten, down two, adjusted by factor four, net positive, so sign now before the window closes!",
+      "variant": "With {topic} we have synergy, leverage, and dynamic scaling, so clearly it works—any questions? Moving on!",
+      "explanation": "Rapid, overwhelming speech is used to prevent listeners from spotting gaps or checking premises.",
+      "repair": "Slow down, isolate each claim, and verify the arithmetic or logic step by step.",
+      "hint": "Did the rapid delivery leave time to check whether each step actually follows?"
+    },
+    {
+      "id": "Argument-by-Gibberish",
+      "name": "Argument by Gibberish",
+      "slug": "Argument-by-Gibberish",
+      "aliases": [
+        "obscurantism"
+      ],
+      "core": false,
+      "example": "Through non-linear ontological {topic} resonance, the outcome is necessarily optimal.",
+      "variant": "When {topic} undergoes recursive epistemic synthesis, all objections dissolve.",
+      "explanation": "Impressive-sounding but meaningless or undefined jargon is used to give the illusion of depth.",
+      "repair": "Ask for plain-language definitions and concrete, testable claims.",
+      "hint": "Can the speaker translate those buzzwords into a clear, checkable statement?"
+    },
+    {
+      "id": "Argument-by-Personal-Charm",
+      "name": "Argument by Personal Charm",
+      "slug": "Argument-by-Personal-Charm",
+      "aliases": [],
+      "core": false,
+      "example": "Eli is so warm and funny when talking about {topic} that his plan must be the best one.",
+      "variant": "Everyone loved Maya's smile during the {topic} pitch, so her numbers must be solid.",
+      "explanation": "Likeability or charisma is mistaken for sound reasoning or accurate evidence.",
+      "repair": "Separate the speaker's charm from the factual merit of the proposal.",
+      "hint": "Would the argument still convince you if read from a plain transcript?"
+    },
+    {
+      "id": "Argument-by-Pigheadedness",
+      "name": "Argument by Pigheadedness",
+      "slug": "Argument-by-Pigheadedness",
+      "aliases": [
+        "argument by stubbornness"
+      ],
+      "core": false,
+      "example": "I don't care what the {topic} audit shows—I said it works and I'm not changing my mind.",
+      "variant": "No amount of evidence about {topic} will ever convince me otherwise.",
+      "explanation": "Stubborn refusal to consider counterevidence is presented as if it were strength of argument.",
+      "repair": "Specify what evidence would test the claim and remain willing to update based on results.",
+      "hint": "Is the speaker engaging with the evidence or simply refusing to budge?"
+    },
+    {
+      "id": "Argument-by-Repetition",
+      "name": "Argument by Repetition",
+      "slug": "Argument-by-Repetition",
+      "aliases": [
+        "argumentum ad nauseam"
+      ],
+      "core": false,
+      "example": "{topic} is a failure. {topic} is a failure. Keep repeating it and everyone will see it's true.",
+      "variant": "I have said ten times that {topic} is safe, which settles the matter.",
+      "explanation": "Repeating the same assertion over and over is treated as adding new evidence.",
+      "repair": "Provide independent evidence rather than restating the conclusion.",
+      "hint": "Did repeating the claim add any new support?"
+    },
+    {
+      "id": "Argument-by-Selective-Reading",
+      "name": "Argument by Selective Reading",
+      "slug": "Argument-by-Selective-Reading",
+      "aliases": [],
+      "core": false,
+      "example": "Section 4 of the {topic} report says 'costs may fall,' so the report endorses our expansion.",
+      "variant": "The {topic} manual mentions 'high durability' on page 2, ignoring the warning on page 3.",
+      "explanation": "Quoting only favorable phrases while omitting qualifiers or contrary passages distorts the source's conclusion.",
+      "repair": "Read the full passage in context, including caveats and conditions.",
+      "hint": "What do the surrounding sentences say?"
+    },
+    {
+      "id": "Argument-from-Age",
+      "name": "Argument from Age",
+      "slug": "Argument-from-Age",
+      "aliases": [],
+      "core": false,
+      "example": "Because Sam is twenty years older, his view on {topic} must be right and yours wrong.",
+      "variant": "Younger members understand {topic} better, so senior members' data can be ignored.",
+      "explanation": "A person's age is treated as proof of correctness or error, rather than examining their reasoning.",
+      "repair": "Evaluate the evidence and logic directly regardless of the speaker's age.",
+      "hint": "Does age by itself establish whether a claim is true?"
+    },
+    {
+      "id": "Argument-from-Fallacy",
+      "name": "Argument from Fallacy",
+      "slug": "Argument-from-Fallacy",
+      "aliases": [
+        "fallacy fallacy"
+      ],
+      "core": false,
+      "example": "Your defense of {topic} used a weak analogy, so {topic} itself must be completely false.",
+      "variant": "Because that poster committed an ad hominem while praising {topic}, {topic} cannot work.",
+      "explanation": "Assuming a conclusion is false merely because one argument for it contained a fallacy.",
+      "repair": "Evaluate the conclusion using the best available evidence, even if one supporter argued poorly.",
+      "hint": "Does a bad argument for a claim prove the claim itself is false?"
+    },
+    {
+      "id": "Argument-from-False-Authority",
+      "name": "Argument from False Authority",
+      "slug": "Argument-from-False-Authority",
+      "aliases": [],
+      "core": false,
+      "example": "An economics blogger says this {topic} bridge is structurally safe, so engineers need not inspect it.",
+      "variant": "Our marketing lead vouches for {topic} medical accuracy, which is good enough.",
+      "explanation": "Relying on an authority outside their area of competence as if their word were expert proof.",
+      "repair": "Seek evidence from qualified experts in the relevant discipline.",
+      "hint": "Does the cited person's expertise actually cover this topic?"
+    },
+    {
+      "id": "Argument-from-Hearsay",
+      "name": "Argument from Hearsay",
+      "slug": "Argument-from-Hearsay",
+      "aliases": [],
+      "core": false,
+      "example": "My neighbor heard from a cousin that {topic} doubled utility bills, so it must be happening.",
+      "variant": "Someone on a forum said {topic} was cancelled, so we should stop preparing.",
+      "explanation": "Secondhand rumor is treated as reliable proof without verifying the primary source.",
+      "repair": "Trace the claim to primary records or official announcements before acting on it.",
+      "hint": "Who actually observed this, and can it be verified?"
+    },
+    {
+      "id": "Argument-from-Ignorance",
+      "name": "Argument from Ignorance",
+      "slug": "Argument-from-Ignorance",
+      "aliases": [
+        "appeal to ignorance",
+        "argumentum ad ignorantiam"
+      ],
+      "core": false,
+      "example": "Nobody has proven that {topic} causes harm, so {topic} is guaranteed to be completely safe.",
+      "variant": "Since no one has disproven my {topic} theory, it must be true.",
+      "explanation": "Treating the absence of proof against a claim as proof for it (or absence of proof for a claim as proof against it).",
+      "repair": "Distinguish 'not yet proven' from 'proven false' and gather direct evidence.",
+      "hint": "Does lack of disproof establish that a claim is true?"
+    },
+    {
+      "id": "Argument-from-Incredulity",
+      "name": "Argument from Incredulity",
+      "slug": "Argument-from-Incredulity",
+      "aliases": [
+        "divine fallacy",
+        "personal incredulity"
+      ],
+      "core": false,
+      "example": "I cannot imagine how {topic} could work without central control, so it must be impossible.",
+      "variant": "It makes no sense to me that {topic} happens naturally, therefore it cannot.",
+      "explanation": "Personal difficulty understanding or imagining something is treated as proof that it cannot be true.",
+      "repair": "Investigate the mechanism and evidence rather than relying on personal intuition.",
+      "hint": "Does something seeming hard to imagine make it impossible?"
+    },
+    {
+      "id": "Argument-from-Silence",
+      "name": "Argument from Silence",
+      "slug": "Argument-from-Silence",
+      "aliases": [
+        "argumentum ex silentio"
+      ],
+      "core": false,
+      "example": "The {topic} minutes didn't mention any objections, so everyone must have enthusiastically agreed.",
+      "variant": "No ancient chronicle recorded {topic}, which proves it never existed.",
+      "explanation": "Inferring a strong positive or negative conclusion solely from the absence of mention in a record.",
+      "repair": "Check how complete the record is and whether silence could have other explanations.",
+      "hint": "Could there be reasons something wasn't recorded even if it happened?"
+    },
+    {
+      "id": "Argument-of-the-Beard",
+      "name": "Argument of the Beard",
+      "slug": "Argument-of-the-Beard",
+      "aliases": [
+        "continuum fallacy",
+        "sorites fallacy"
+      ],
+      "core": false,
+      "example": "There is no exact dollar where {topic} becomes expensive, so there is no difference between cheap and expensive.",
+      "variant": "Since we can't pick the exact minute {topic} turns into night, day and night are the same.",
+      "explanation": "Claiming that a vague boundary means two distinct categories do not exist at all.",
+      "repair": "Recognize clear cases at each end even when intermediate boundaries are gradual.",
+      "hint": "Does a blurry boundary erase clear differences at the extremes?"
+    },
+    {
+      "id": "Argument-to-Moderation",
+      "name": "Argument to Moderation",
+      "slug": "Argument-to-Moderation",
+      "aliases": [
+        "middle ground fallacy",
+        "false compromise"
+      ],
+      "core": false,
+      "example": "One side says {topic} costs $0 and the other says $100, so the true cost must be $50.",
+      "variant": "Half of us want safe {topic} wiring and half want none, so let's wire half the building.",
+      "explanation": "Assuming the truth or best choice always lies halfway between two opposing positions.",
+      "repair": "Check the actual facts and merits rather than mechanically splitting the difference.",
+      "hint": "Is the truth necessarily halfway between two claims?"
+    },
+    {
+      "id": "Argument-to-the-Purse",
+      "name": "Argument to the Purse",
+      "slug": "Argument-to-the-Purse",
+      "aliases": [
+        "argumentum ad crumenam"
+      ],
+      "core": false,
+      "example": "That {topic} consultant charges ten times more, so her advice must be ten times better.",
+      "variant": "He is wealthy, so his views on {topic} are clearly superior.",
+      "explanation": "Equating wealth or high price with truth, wisdom, or superior quality.",
+      "repair": "Evaluate advice and products by verifiable track record and evidence, not price or wealth.",
+      "hint": "Does a higher price tag guarantee a truer claim?"
+    },
+    {
+      "id": "Arguments",
+      "name": "Arguments",
+      "slug": "Arguments",
+      "aliases": [],
+      "core": false,
+      "example": "That {topic} claim is clearly an argument just because two people are shouting about it.",
+      "variant": "Merely stating an opinion on {topic} with no reasons counts as making a logical argument.",
+      "explanation": "Confusing a quarrel or bare assertion with a structured argument made of premises supporting a conclusion.",
+      "repair": "Identify the specific premises offered and whether they support the conclusion.",
+      "hint": "Are there actual premises supporting a conclusion, or just assertions?"
+    },
+    {
+      "id": "Avoiding-the-Issue",
+      "name": "Avoiding the Issue",
+      "slug": "Avoiding-the-Issue",
+      "aliases": [],
+      "core": false,
+      "example": "When asked about {topic} delays, the director gave a long speech about team spirit.",
+      "variant": "You asked whether {topic} met safety codes, and I will tell you how hard our staff works.",
+      "explanation": "Evading the actual question or objection by answering a different, easier point.",
+      "repair": "Address the specific question directly before adding broader context.",
+      "hint": "Did the reply actually answer what was asked?"
+    },
+    {
+      "id": "Base-Rate-Fallacy",
+      "name": "Base Rate Fallacy",
+      "slug": "Base-Rate-Fallacy",
+      "aliases": [
+        "base rate neglect"
+      ],
+      "core": false,
+      "example": "A {topic} test is 95% accurate and came back positive, so there is a 95% chance the defect is real—even though defects occur in 1 in 1,000 units.",
+      "variant": "Most {topic} accidents involve red cars, though 90% of cars here are red, so red cars must be reckless.",
+      "explanation": "Ignoring the underlying prevalence (base rate) when interpreting a test result or conditional statistic.",
+      "repair": "Combine the test's accuracy with the actual base rate in the population.",
+      "hint": "How common is the condition in the overall group before testing?"
+    },
+    {
+      "id": "Biased-Sample-Fallacy",
+      "name": "Biased Sample Fallacy",
+      "slug": "Biased-Sample-Fallacy",
+      "aliases": [
+        "biased sample",
+        "unrepresentative sample"
+      ],
+      "core": false,
+      "example": "We polled people leaving a {topic} fan convention and found 98% love {topic}, proving the public agrees.",
+      "variant": "Surveying only complaints about {topic} shows that every user is dissatisfied.",
+      "explanation": "Drawing a broad conclusion from a sample that systematically over- or under-represents parts of the population.",
+      "repair": "Use random or stratified sampling that reflects the whole target group.",
+      "hint": "How was this group selected, and who was left out?"
+    },
+    {
+      "id": "Blind-Authority-Fallacy",
+      "name": "Blind Authority Fallacy",
+      "slug": "Blind-Authority-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "The manual says {topic} is impossible, so there is no reason to even look at the test results.",
+      "variant": "Our senior chair endorsed {topic}, which means no evidence could ever contradict it.",
+      "explanation": "Accepting an authority's statement uncritically without considering evidence or possible error.",
+      "repair": "Respect expertise while still verifying claims against observable evidence.",
+      "hint": "Can any authority be mistaken if the evidence points elsewhere?"
+    },
+    {
+      "id": "Broken-Window-Fallacy",
+      "name": "Broken Window Fallacy",
+      "slug": "Broken-Window-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Storm damage to {topic} creates repair jobs, so the storm actually boosted our net wealth.",
+      "variant": "Vandalizing {topic} signs is good for the economy because sign-makers get paid.",
+      "explanation": "Counting visible spending on repairs while ignoring the destroyed value and lost alternative uses of that money.",
+      "repair": "Account for both the destroyed asset and what could have been built instead.",
+      "hint": "What value was lost, and what else could that repair money have funded?"
+    },
+    {
+      "id": "Bulverism",
+      "name": "Bulverism",
+      "slug": "Bulverism",
+      "aliases": [],
+      "core": false,
+      "example": "You only support {topic} because you want to feel superior—so your argument is wrong.",
+      "variant": "Of course he opposes {topic}; he's just afraid of change, which proves he's mistaken.",
+      "explanation": "Assuming a speaker is wrong and then 'explaining' why they hold the view, without ever showing the view is false.",
+      "repair": "First establish whether the claim is true or false using evidence before speculating about motives.",
+      "hint": "Did the speaker actually show the claim is wrong, or just guess a motive?"
+    },
+    {
+      "id": "Causal-Reductionism",
+      "name": "Causal Reductionism",
+      "slug": "Causal-Reductionism",
+      "aliases": [
+        "fallacy of the single cause"
+      ],
+      "core": false,
+      "example": "The {topic} shortage happened solely because one supplier was late—nothing else mattered.",
+      "variant": "Only poor signage caused the {topic} decline, ignoring pricing, weather, and staffing.",
+      "explanation": "Reducing a complex outcome with multiple contributing causes to a single sole cause.",
+      "repair": "Identify all major contributing factors and estimate each one's share of the effect.",
+      "hint": "Were other factors also necessary or influential?"
+    },
+    {
+      "id": "Circular-Definition",
+      "name": "Circular Definition",
+      "slug": "Circular-Definition",
+      "aliases": [],
+      "core": false,
+      "example": "A {topic} specialist is simply someone who specializes in {topic} matters.",
+      "variant": "In our {topic} policy, 'reasonable cost' means a cost that is reasonable.",
+      "explanation": "Defining a term using the term itself (or a close synonym) without explaining what it means.",
+      "repair": "Define the term using independent, observable criteria.",
+      "hint": "Does the definition explain the term using anything outside itself?"
+    },
+    {
+      "id": "Circular-Reasoning",
+      "name": "Circular Reasoning",
+      "slug": "Circular-Reasoning",
+      "aliases": [
+        "circulus in probando"
+      ],
+      "core": false,
+      "example": "This {topic} guide is trustworthy because it states on page one that every line in it is true.",
+      "variant": "{topic} is mandatory because the rule requires it, and the rule is right because {topic} is mandatory.",
+      "explanation": "The conclusion is used as a premise to support itself, forming a closed loop with no outside support.",
+      "repair": "Provide independent evidence or external standards that justify the premise.",
+      "hint": "Does the reasoning ever step outside its own conclusion?"
+    },
+    {
+      "id": "Commutation-of-Conditionals",
+      "name": "Commutation of Conditionals",
+      "slug": "Commutation-of-Conditionals",
+      "aliases": [
+        "converting a conditional"
+      ],
+      "core": false,
+      "example": "If a {topic} unit is certified, it passes inspection. Therefore, if it passes inspection, it is certified.",
+      "variant": "If it rains on {topic}, the courtyard is wet; so if the courtyard is wet, it rained.",
+      "explanation": "Reversing 'if A then B' into 'if B then A' without justification.",
+      "repair": "Keep track of which condition is sufficient and which is necessary before reversing an 'if-then' rule.",
+      "hint": "Does 'if A then B' automatically mean 'if B then A'?"
+    },
+    {
+      "id": "Complex-Question-Fallacy",
+      "name": "Complex Question Fallacy",
+      "slug": "Complex-Question-Fallacy",
+      "aliases": [
+        "loaded question",
+        "plurium interrogationum"
+      ],
+      "core": false,
+      "example": "Have you stopped inflating the {topic} budget yet—yes or no?",
+      "variant": "Why do you continue to sabotage {topic} meetings?",
+      "explanation": "A question embeds an unproven accusation so that any direct answer appears to concede it.",
+      "repair": "Break the question apart and challenge the hidden assumption first.",
+      "hint": "What unproven assumption is baked into the question?"
+    },
+    {
+      "id": "Conflicting-Conditions",
+      "name": "Conflicting Conditions",
+      "slug": "Conflicting-Conditions",
+      "aliases": [],
+      "core": false,
+      "example": "Our {topic} charter requires every decision to be both strictly secret and publicly livestreamed.",
+      "variant": "We demand a {topic} tool that is zero-cost, custom-built overnight, and backed by 24/7 staff.",
+      "explanation": "Demanding or assuming two conditions that cannot both be true at the same time.",
+      "repair": "Identify the contradiction and decide which requirement takes priority.",
+      "hint": "Can both stated conditions actually hold together?"
+    },
+    {
+      "id": "Confusing-an-Explanation-with-an-Excuse",
+      "name": "Confusing an Explanation with an Excuse",
+      "slug": "Confusing-an-Explanation-with-an-Excuse",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} report explains that the server crashed during a storm, so we shouldn't hold anyone responsible for missing backups.",
+      "variant": "Explaining why {topic} took longer than planned is the same as justifying the missed deadline.",
+      "explanation": "Treating a causal account of how something happened as a moral or practical justification for it.",
+      "repair": "Separate understanding the cause of an event from evaluating responsibility or remedies.",
+      "hint": "Does explaining how something happened automatically excuse it?"
+    },
+    {
+      "id": "Confusing-Currently-Unexplained-with-Unexplainable",
+      "name": "Confusing Currently Unexplained with Unexplainable",
+      "slug": "Confusing-Currently-Unexplained-with-Unexplainable",
+      "aliases": [],
+      "core": false,
+      "example": "Researchers don't yet know why {topic} fluctuated in May, so science can never explain it.",
+      "variant": "Because no one has solved this {topic} puzzle yet, it is fundamentally unknowable.",
+      "explanation": "Assuming that what is not yet explained cannot ever be explained.",
+      "repair": "Note the current gap in knowledge and identify what evidence could resolve it later.",
+      "hint": "Does 'we don't know yet' mean 'it can never be known'?"
+    },
+    {
+      "id": "Conjunction-Fallacy",
+      "name": "Conjunction Fallacy",
+      "slug": "Conjunction-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Given her interest in {topic}, Maya is more likely to be a librarian who runs a {topic} blog than simply a librarian.",
+      "variant": "It is more probable that {topic} fails due to budget cuts AND a power outage than due to budget cuts alone.",
+      "explanation": "Judging a specific combination of two events to be more probable than one of its single constituent events.",
+      "repair": "Remember that adding a constraint can never increase probability: P(A and B) <= P(A).",
+      "hint": "Can two conditions together be more likely than one of them by itself?"
+    },
+    {
+      "id": "Conspiracy-Theory",
+      "name": "Conspiracy Theory",
+      "slug": "Conspiracy-Theory",
+      "aliases": [],
+      "core": false,
+      "example": "The missing {topic} files aren't a filing error—a secret coalition must be hiding them, and any denial proves the cover-up.",
+      "variant": "If {topic} succeeds it's a distraction; if it fails it was sabotaged—either way, a hidden plot is proved.",
+      "explanation": "Attributing events to a secret, unfalsifiable plot where contrary evidence is reinterpreted as part of the conspiracy.",
+      "repair": "Compare the hypothesis against simpler explanations and specify what evidence would disconfirm it.",
+      "hint": "Is there any evidence that could count against the plot explanation?"
+    },
+    {
+      "id": "Contextomy",
+      "name": "Contextomy",
+      "slug": "Contextomy",
+      "aliases": [
+        "quoting out of context",
+        "quote mining"
+      ],
+      "core": false,
+      "example": "The reviewer wrote 'this {topic} plan is not... a minor improvement,' and the ad quoted only 'this {topic} plan is... a minor improvement.'",
+      "variant": "The memo said 'avoid {topic} only in emergencies,' but the flyer quoted 'avoid {topic}.'",
+      "explanation": "Extracting words from their surrounding context in a way that distorts or reverses the original meaning.",
+      "repair": "Provide the complete sentence and surrounding context when quoting a source.",
+      "hint": "What did the full quote say before words were omitted?"
+    },
+    {
+      "id": "deceptive-sharing.html",
+      "name": "Deceptive Sharing",
+      "slug": "deceptive-sharing.html",
+      "aliases": [
+        "deceptive sharing"
+      ],
+      "core": false,
+      "example": "Look at this dramatic {topic} clip! (Shared without noting it was staged three years ago in another city.)",
+      "variant": "This {topic} chart shows a massive spike—ignoring that the y-axis starts at 99.1%.",
+      "explanation": "Sharing misleadingly framed or stripped-of-context media or data to create a false impression.",
+      "repair": "Verify the date, source, scale, and full context before sharing or relying on an item.",
+      "hint": "What crucial context or scale information is missing from the post?"
+    },
+    {
+      "id": "Definist-Fallacy",
+      "name": "Definist Fallacy",
+      "slug": "Definist-Fallacy",
+      "aliases": [
+        "persuasive definition"
+      ],
+      "core": false,
+      "example": "I define {topic} as 'organized waste,' so by definition anyone supporting {topic} supports waste.",
+      "variant": "Real {topic} means only volunteer labor; paid programs don't count as {topic}.",
+      "explanation": "Using a biased or loaded definition to settle an argument by definition rather than evidence.",
+      "repair": "Adopt a neutral, shared definition before debating the merits of the subject.",
+      "hint": "Does the speaker's definition smuggle in their conclusion?"
+    },
+    {
+      "id": "Denying-a-Conjunct",
+      "name": "Denying a Conjunct",
+      "slug": "Denying-a-Conjunct",
+      "aliases": [],
+      "core": false,
+      "example": "We cannot both fund {topic} and cut taxes. We are not funding {topic}, so we must be cutting taxes.",
+      "variant": "It isn't true that {topic} is both fast and cheap; since it isn't fast, it must be cheap.",
+      "explanation": "From 'not (A and B)' and 'not A', concluding 'B'—ignoring that both A and B can be false.",
+      "repair": "Check whether both parts of the negated 'and' statement could be false.",
+      "hint": "If 'not both A and B' is true and A is false, does B have to be true?"
+    },
+    {
+      "id": "Denying-the-Antecedent",
+      "name": "Denying the Antecedent",
+      "slug": "Denying-the-Antecedent",
+      "aliases": [
+        "inverse error"
+      ],
+      "core": false,
+      "example": "If {topic} wins the grant, the lab stays open. It didn't win the grant, so the lab will definitely close.",
+      "variant": "If you practice {topic} daily, you improve. You didn't practice daily, so you didn't improve.",
+      "explanation": "From 'if A then B' and 'not A', concluding 'not B'—ignoring other ways B could still happen.",
+      "repair": "Check for alternative causes or paths that can produce B even without A.",
+      "hint": "Could the outcome still occur for another reason?"
+    },
+    {
+      "id": "Denying-the-Correlative",
+      "name": "Denying the Correlative",
+      "slug": "Denying-the-Correlative",
+      "aliases": [],
+      "core": false,
+      "example": "This {topic} option isn't 'good,' it's 'acceptable'—as if acceptable weren't a degree of good.",
+      "variant": "It isn't a {topic} requirement, it's just mandatory.",
+      "explanation": "Attempting to introduce a false middle option by denying one of two mutually exhaustive or synonymous alternatives.",
+      "repair": "Examine whether the third term genuinely differs from the two options.",
+      "hint": "Is the new label actually distinct, or just a synonym for one of the choices?"
+    },
+    {
+      "id": "Disjunction-Fallacy",
+      "name": "Disjunction Fallacy",
+      "slug": "Disjunction-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Either {topic} is completely flawless or it is utterly useless.",
+      "variant": "You must either endorse {topic} without edits or reject the whole field.",
+      "explanation": "Presenting two extreme alternatives as if no intermediate or combined options exist.",
+      "repair": "List realistic middle-ground options, partial fixes, or combinations.",
+      "hint": "Are those really the only two possibilities?"
+    },
+    {
+      "id": "Distinction-Without-a-Difference",
+      "name": "Distinction Without a Difference",
+      "slug": "Distinction-Without-a-Difference",
+      "aliases": [],
+      "core": false,
+      "example": "We aren't raising {topic} fees; we are simply introducing a mandatory {topic} usage surcharge.",
+      "variant": "I didn't miss the {topic} deadline—I merely delivered the work on a revised timeline.",
+      "explanation": "Claiming a meaningful difference between two things using different phrasing when the substance is identical.",
+      "repair": "Compare the actual practical effects of both descriptions rather than their labels.",
+      "hint": "Is there any real difference in practice, or only a change in wording?"
+    },
+    {
+      "id": "Double-Standard",
+      "name": "Double Standard",
+      "slug": "Double-Standard",
+      "aliases": [],
+      "core": false,
+      "example": "When our team misses a {topic} target it's 'learning,' but when their team misses it's 'incompetence.'",
+      "variant": "Small clubs must submit {topic} receipts within a day, while large donors get six months.",
+      "explanation": "Applying different rules or standards of judgment to similar cases without a relevant justification.",
+      "repair": "Apply the same criteria consistently or state the relevant difference that justifies a distinction.",
+      "hint": "Are both sides being judged by the same standard?"
+    },
+    {
+      "id": "Ecological-Fallacy",
+      "name": "Ecological Fallacy",
+      "slug": "Ecological-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Districts with higher {topic} spending have higher test scores, so any individual student who spends more on {topic} will score higher.",
+      "variant": "The average {topic} club member is 40, so the next member who walks in must be around 40.",
+      "explanation": "Inferring properties of an individual directly from aggregate group statistics.",
+      "repair": "Gather individual-level data rather than assuming group averages apply to every member.",
+      "hint": "Does a group-level average tell us what is true for a specific individual?"
+    },
+    {
+      "id": "Equivocation",
+      "name": "Equivocation",
+      "slug": "Equivocation",
+      "aliases": [
+        "doublespeak"
+      ],
+      "core": false,
+      "example": "The {topic} law says all 'persons' have rights; corporations are legal 'persons,' so corporations have human voting rights.",
+      "variant": "A feather is light, and what is light cannot be dark, so a feather cannot be dark regarding {topic}.",
+      "explanation": "Using the same word in two different senses within one argument to reach an invalid conclusion.",
+      "repair": "Keep each sense of the key word distinct and use separate terms if needed.",
+      "hint": "Does a key word quietly change meaning between the premise and conclusion?"
+    },
+    {
+      "id": "Etymological-Fallacy",
+      "name": "Etymological Fallacy",
+      "slug": "Etymological-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "'Amateur' comes from the Latin word for love, so an amateur {topic} builder is more caring than a pro.",
+      "variant": "Because 'decimate' originally meant reducing by one-tenth, {topic} losses of 50% cannot be called decimation.",
+      "explanation": "Assuming a word's historical origin dictates its present-day meaning or truth.",
+      "repair": "Use the word's current standard meaning in the relevant context.",
+      "hint": "Does a word's ancient root determine what it means today?"
+    },
+    {
+      "id": "Exclusive-Premises",
+      "name": "Exclusive Premises",
+      "slug": "Exclusive-Premises",
+      "aliases": [],
+      "core": false,
+      "example": "No {topic} drafts are final, and some proposals are not {topic} drafts, so some proposals are not final.",
+      "variant": "No {topic} volunteers are paid staff, and no interns are {topic} volunteers, so no interns are paid staff.",
+      "explanation": "In a categorical syllogism, no valid conclusion can be drawn when both premises are negative.",
+      "repair": "Check whether at least one premise affirms a positive relationship before drawing a conclusion.",
+      "hint": "Can two purely negative statements connect the terms validly?"
+    },
+    {
+      "id": "Existential-Fallacy",
+      "name": "Existential Fallacy",
+      "slug": "Existential-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "All {topic} unicorns have horns; therefore, at least one {topic} unicorn exists.",
+      "variant": "Every ideal {topic} committee has zero bias; hence an unbiased committee exists right here.",
+      "explanation": "Inferring that something actually exists solely from a universal 'all X are Y' definition or rule.",
+      "repair": "Verify empirically that members of the category exist before drawing existential conclusions.",
+      "hint": "Does a universal rule about a category prove any member of it actually exists?"
+    },
+    {
+      "id": "Extended-Analogy",
+      "name": "Extended Analogy",
+      "slug": "Extended-Analogy",
+      "aliases": [],
+      "core": false,
+      "example": "Running {topic} is like sailing a ship: a ship needs one captain, the captain picks the crew's meals, and passengers stay below deck—so members shouldn't vote on {topic}.",
+      "variant": "{topic} is like a garden, and weeds get pulled, so dissenting members must be removed.",
+      "explanation": "Pushing an analogy far beyond the specific point of similarity to claim unrelated conclusions.",
+      "repair": "Specify the exact respect in which the two cases are similar and check whether the difference breaks the conclusion.",
+      "hint": "Where does the comparison stop matching the real situation?"
+    },
+    {
+      "id": "fact-to-fiction_fallacy.html",
+      "name": "Fact-to-fiction Fallacy",
+      "slug": "fact-to-fiction_fallacy.html",
+      "aliases": [
+        "fact to fiction fallacy"
+      ],
+      "core": false,
+      "example": "In that popular movie, {topic} networks collapsed overnight, so our real {topic} grid will do the same.",
+      "variant": "A novel showed {topic} solving crime in an hour, proving the real policy works that fast.",
+      "explanation": "Using fictional portrayals as evidence for how the real world operates.",
+      "repair": "Rely on real-world empirical studies and documented cases rather than fiction.",
+      "hint": "Is the cited example from real life or a fictional story?"
+    },
+    {
+      "id": "Failure-to-Elucidate",
+      "name": "Failure to Elucidate",
+      "slug": "Failure-to-Elucidate",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} committee's policy is simply 'aligned synergy'—that explains everything.",
+      "variant": "Why did {topic} fail? Because of 'systemic dynamics.'",
+      "explanation": "Offering a vague or empty phrase that sounds explanatory without actually clarifying anything.",
+      "repair": "State concrete mechanisms, numbers, or steps that explain how or why.",
+      "hint": "Did that phrase actually explain anything specific?"
+    },
+    {
+      "id": "Fake-Precision",
+      "name": "Fake Precision",
+      "slug": "Fake-Precision",
+      "aliases": [
+        "false precision",
+        "overprecision"
+      ],
+      "core": false,
+      "example": "Our rough guess says {topic} will save exactly 42.738% of hours next quarter.",
+      "variant": "Based on three casual chats, 66.67% of residents oppose {topic}.",
+      "explanation": "Presenting rough estimates with many decimal places to create an illusion of exactness.",
+      "repair": "Round estimates appropriately and report uncertainty ranges or sample sizes.",
+      "hint": "Does the data actually support that many decimal places?"
+    },
+    {
+      "id": "Fallacy-of-the-Undistributed-Middle",
+      "name": "Fallacy of (the) Undistributed Middle",
+      "slug": "Fallacy-of-the-Undistributed-Middle",
+      "aliases": [
+        "undistributed middle"
+      ],
+      "core": false,
+      "example": "All {topic} members use laptops, and Maya uses a laptop, so Maya must be a {topic} member.",
+      "variant": "All {topic} grants require a form, and this project filed a form, so it won a {topic} grant.",
+      "explanation": "Assuming two things belong to the same group just because both share a broader trait.",
+      "repair": "Verify that the middle category belongs exclusively to the target group before concluding membership.",
+      "hint": "Could someone share that trait without being in the group?"
+    },
+    {
+      "id": "Fallacy-of-Composition",
+      "name": "Fallacy of Composition",
+      "slug": "Fallacy-of-Composition",
+      "aliases": [
+        "composition fallacy"
+      ],
+      "core": false,
+      "example": "Every individual part of this {topic} machine is lightweight, so the assembled machine must be lightweight.",
+      "variant": "Each player on the {topic} team is an all-star, so the team as a whole will dominate.",
+      "explanation": "Assuming that what is true of each part individually must also be true of the whole.",
+      "repair": "Evaluate the whole system's combined weight, interactions, and emergent properties directly.",
+      "hint": "Does a property of each piece automatically apply to the whole?"
+    },
+    {
+      "id": "Fallacy-of-Division",
+      "name": "Fallacy of Division",
+      "slug": "Fallacy-of-Division",
+      "aliases": [
+        "division fallacy"
+      ],
+      "core": false,
+      "example": "The {topic} department is wealthy, so every junior intern in it must be wealthy.",
+      "variant": "This {topic} committee is decades old, so each member on it is decades old.",
+      "explanation": "Assuming that what is true of a whole group must also be true of each individual part.",
+      "repair": "Check individual parts separately rather than projecting group traits onto them.",
+      "hint": "Does a property of the whole automatically apply to every part?"
+    },
+    {
+      "id": "Fallacy-of-Every-and-All",
+      "name": "Fallacy of Every and All",
+      "slug": "Fallacy-of-Every-and-All",
+      "aliases": [],
+      "core": false,
+      "example": "Every {topic} volunteer can take a Saturday off, so all volunteers can take the same Saturday off without disrupting service.",
+      "variant": "Anyone in {topic} can win the raffle, so everyone can win it.",
+      "explanation": "Confusing what is possible for each individual separately with what is possible for everyone simultaneously.",
+      "repair": "Check resource or scheduling limits when individual options are combined.",
+      "hint": "Can everyone do at the same time what any one person can do alone?"
+    },
+    {
+      "id": "Fallacy-of-Four-Terms",
+      "name": "Fallacy of Four Terms",
+      "slug": "Fallacy-of-Four-Terms",
+      "aliases": [
+        "quaternio terminorum"
+      ],
+      "core": false,
+      "example": "Power corrupts; knowledge is power; therefore knowledge corrupts {topic}.",
+      "variant": "All {topic} stars are hot; Maya is a star at work; so Maya is physically hot.",
+      "explanation": "A syllogism fails because a key term shifts meaning, creating four terms instead of three.",
+      "repair": "Ensure each term keeps one consistent meaning across both premises.",
+      "hint": "Are there really three consistent terms here, or did one shift meaning?"
+    },
+    {
+      "id": "Fallacy-of-Opposition",
+      "name": "Fallacy of Opposition",
+      "slug": "Fallacy-of-Opposition",
+      "aliases": [],
+      "core": false,
+      "example": "My rival opposes the {topic} plan, so the plan must be good.",
+      "variant": "Because a critic I dislike supports {topic}, I must oppose {topic}.",
+      "explanation": "Judging a claim purely by taking the opposite side of someone you dislike or oppose.",
+      "repair": "Evaluate the plan on its own merits regardless of who else supports or opposes it.",
+      "hint": "Are you judging the idea, or just reacting against a person?"
+    },
+    {
+      "id": "False-Attribution",
+      "name": "False Attribution",
+      "slug": "False-Attribution",
+      "aliases": [],
+      "core": false,
+      "example": "As Einstein famously wrote about {topic}, 'keep every receipt twice.'",
+      "variant": "A Harvard study—actually a blog post—proved {topic} doubles memory.",
+      "explanation": "Citing a fabricated, misattributed, or nonexistent source to lend authority to a claim.",
+      "repair": "Verify the primary source, author, and publication before citing it.",
+      "hint": "Did that person or institution actually say or publish this?"
+    },
+    {
+      "id": "False-Conversion",
+      "name": "False Conversion",
+      "slug": "False-Conversion",
+      "aliases": [
+        "illicit conversion"
+      ],
+      "core": false,
+      "example": "All {topic} violations are logged errors, so all logged errors must be {topic} violations.",
+      "variant": "Every {topic} chair is a volunteer, therefore every volunteer is a {topic} chair.",
+      "explanation": "Reversing 'all A are B' into 'all B are A' without justification.",
+      "repair": "Distinguish subsets from equal sets before reversing a universal statement.",
+      "hint": "If all A are B, does that mean all B are A?"
+    },
+    {
+      "id": "False-Effect",
+      "name": "False Effect",
+      "slug": "False-Effect",
+      "aliases": [],
+      "core": false,
+      "example": "Whenever {topic} alerts turn red, our server slows down—so the red icon color is slowing the server.",
+      "variant": "People with umbrellas appear when {topic} floods, so umbrellas cause flooding.",
+      "explanation": "Mistaking a symptom, indicator, or co-occurring effect for the cause.",
+      "repair": "Look for the shared underlying cause producing both effects.",
+      "hint": "Is this thing causing the problem, or just signaling it?"
+    },
+    {
+      "id": "False-Equivalence",
+      "name": "False Equivalence",
+      "slug": "False-Equivalence",
+      "aliases": [],
+      "core": false,
+      "example": "A typo in the {topic} flyer and falsifying safety data are both mistakes, so both sides are equally wrong.",
+      "variant": "Skipping one {topic} meeting is just as bad as embezzling the {topic} fund.",
+      "explanation": "Treating two things as equal or comparable when they differ dramatically in scale, severity, or evidence.",
+      "repair": "Compare the magnitude, evidence, and consequences of each case directly.",
+      "hint": "Are these two things actually comparable in scale and impact?"
+    },
+    {
+      "id": "Fantasy-Projection",
+      "name": "Fantasy Projection",
+      "slug": "Fantasy-Projection",
+      "aliases": [],
+      "core": false,
+      "example": "Once we launch {topic}, every neighbor will cheerfully volunteer ten hours a week forever.",
+      "variant": "Our {topic} software won't need maintenance because users will naturally keep it tidy.",
+      "explanation": "Basing a plan or argument on idealized, unrealistic assumptions about how people or systems behave.",
+      "repair": "Test assumptions against real historical behavior and include realistic contingencies.",
+      "hint": "Is the plan built on observed behavior or wishful scenarios?"
+    },
+    {
+      "id": "Far-Fetched-Hypothesis",
+      "name": "Far-Fetched Hypothesis",
+      "slug": "Far-Fetched-Hypothesis",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} printer jammed not because of cheap paper, but because solar flares targeted our office.",
+      "variant": "Our {topic} survey failed due to secret interference rather than a broken form link.",
+      "explanation": "Choosing an improbable, elaborate explanation when a simple, well-supported one fits the facts.",
+      "repair": "Test ordinary, well-documented explanations first before invoking extraordinary causes.",
+      "hint": "Is there a much simpler explanation that fits the facts?"
+    },
+    {
+      "id": "Faulty-Comparison",
+      "name": "Faulty Comparison",
+      "slug": "Faulty-Comparison",
+      "aliases": [
+        "comparing apples and oranges"
+      ],
+      "core": false,
+      "example": "Our 20-person {topic} club spent less than the city transit agency, proving we are more efficient.",
+      "variant": "{topic} lasted longer than a paper cup, so it's the most durable building material.",
+      "explanation": "Comparing two items on a metric without accounting for major differences in scale, purpose, or conditions.",
+      "repair": "Normalize for scale, scope, and conditions before drawing a comparison.",
+      "hint": "Are the two things being compared on a fair, comparable basis?"
+    },
+    {
+      "id": "Gadarene-Swine-Fallacy",
+      "name": "Gadarene Swine Fallacy",
+      "slug": "Gadarene-Swine-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "If everyone else is rushing into {topic} without reading the terms, we should jump in too.",
+      "variant": "All the rival clubs adopted {topic} overnight, so we'd be foolish not to follow immediately.",
+      "explanation": "Assuming that a collective rush or crowd behavior is wise simply because everyone is doing it.",
+      "repair": "Check the terms and risks independently before following a crowd.",
+      "hint": "Could the crowd be rushing into a mistake?"
+    },
+    {
+      "id": "Galileo-Fallacy",
+      "name": "Galileo Fallacy",
+      "slug": "Galileo-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Mainstream engineers rejected my {topic} perpetual-motion claim—just like they rejected Galileo, so I must be right!",
+      "variant": "My {topic} theory is mocked by experts, which proves it is a revolutionary truth.",
+      "explanation": "Claiming that being criticized or rejected by experts proves one's idea is brilliant and true.",
+      "repair": "Provide reproducible evidence and data; ridicule alone proves neither truth nor genius.",
+      "hint": "Being rejected isn't enough—where is the supporting evidence?"
+    },
+    {
+      "id": "Gamblers-Fallacy",
+      "name": "Gambler’s Fallacy",
+      "slug": "Gamblers-Fallacy",
+      "aliases": [
+        "monte carlo fallacy"
+      ],
+      "core": false,
+      "example": "Our {topic} coin toss landed heads five times in a row, so tails is 'due' next.",
+      "variant": "Three {topic} shipments arrived late, so the next random draw is guaranteed to be early.",
+      "explanation": "Believing that past independent random events change the probability of the next independent event.",
+      "repair": "Treat independent trials as having the same baseline probability each time.",
+      "hint": "Does an independent random process 'remember' past outcomes?"
+    },
+    {
+      "id": "Genetic-Fallacy",
+      "name": "Genetic Fallacy",
+      "slug": "Genetic-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "That {topic} scheduling method was invented by a rival company, so it cannot possibly work.",
+      "variant": "Because this {topic} idea originated in an old pamphlet, it must be outdated and false.",
+      "explanation": "Judging a claim's truth or value solely by its origin or history rather than its current evidence.",
+      "repair": "Evaluate the claim or method on its present-day evidence and performance.",
+      "hint": "Does where an idea came from determine whether it works today?"
+    },
+    {
+      "id": "gish-gallop.html",
+      "name": "Gish Gallop",
+      "slug": "gish-gallop.html",
+      "aliases": [
+        "gish gallop"
+      ],
+      "core": false,
+      "example": "In thirty seconds I made twelve unverified claims about {topic}; you only refuted three, so I win.",
+      "variant": "Here are twenty unrelated {topic} accusations—until you answer every single one, my point stands.",
+      "explanation": "Overwhelming an opponent with a rapid flood of weak or false claims so there isn't time to refute them all.",
+      "repair": "Address one representative claim thoroughly and point out the flood tactic.",
+      "hint": "Does throwing out too many claims to answer make any of them true?"
+    },
+    {
+      "id": "Having-Your-Cake",
+      "name": "Having Your Cake",
+      "slug": "Having-Your-Cake",
+      "aliases": [],
+      "core": false,
+      "example": "We want {topic} to have zero rules and also guarantee strict uniform compliance.",
+      "variant": "The {topic} plan promises full privacy for every log while giving managers real-time individual tracking.",
+      "explanation": "Attempting to claim the benefits of two mutually incompatible options at the same time.",
+      "repair": "Make the trade-off explicit and choose which goal takes precedence.",
+      "hint": "Can you get both benefits when the two requirements conflict?"
+    },
+    {
+      "id": "Hedging",
+      "name": "Hedging",
+      "slug": "Hedging",
+      "aliases": [
+        "moving goalposts via qualifiers"
+      ],
+      "core": false,
+      "example": "I said {topic} will double turnout—well, I meant 'in spirit, under ideal conditions, maybe.'",
+      "variant": "{topic} always works—except when it doesn't, which doesn't count.",
+      "explanation": "Adding vague escape clauses after a claim is challenged so the claim can never be pinned down.",
+      "repair": "State clear, testable conditions upfront and stand by them.",
+      "hint": "Did the speaker's new qualifiers make the original claim untestable?"
+    },
+    {
+      "id": "Historians-Fallacy",
+      "name": "Historian’s Fallacy",
+      "slug": "Historians-Fallacy",
+      "aliases": [
+        "presentism in hindsight"
+      ],
+      "core": false,
+      "example": "The 1995 {topic} team should have known about smartphones—ignoring that smartphones didn't exist then.",
+      "variant": "Looking back, the {topic} founders were reckless for not using data that wasn't collected until ten years later.",
+      "explanation": "Judging past decision-makers as if they had the hindsight and information available only today.",
+      "repair": "Evaluate past decisions using the information and constraints available at the time.",
+      "hint": "Did the decision-makers have that information back then?"
+    },
+    {
+      "id": "Homunculus-Fallacy",
+      "name": "Homunculus Fallacy",
+      "slug": "Homunculus-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Our {topic} camera works because a tiny viewer inside the chip watches the screen.",
+      "variant": "The {topic} committee makes smart choices because an inner 'committee sense' guides it.",
+      "explanation": "Explaining a process by assuming a smaller version of the same unexplained thing inside it.",
+      "repair": "Explain the mechanism in terms of simpler, well-understood components.",
+      "hint": "Does that explanation solve the puzzle or just push it one level deeper?"
+    },
+    {
+      "id": "Hot-Hand-Fallacy",
+      "name": "Hot Hand Fallacy",
+      "slug": "Hot-Hand-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Devon guessed two {topic} outcomes right in a row, so he's 'hot' and can't miss the third.",
+      "variant": "Our {topic} raffle ticket won twice this year, so our luck streak guarantees a third win.",
+      "explanation": "Believing a short streak of random successes increases the chance of success on the next independent trial.",
+      "repair": "Check whether skill or a real causal change exists, rather than assuming a streak continues.",
+      "hint": "Is there a real mechanism behind the streak, or just random chance?"
+    },
+    {
+      "id": "Hypnotic-Bait-and-Switch",
+      "name": "Hypnotic Bait and Switch",
+      "slug": "Hypnotic-Bait-and-Switch",
+      "aliases": [],
+      "core": false,
+      "example": "Agree with me that {topic} safety matters, that budgets matter, and that planning matters—therefore you must approve my specific vendor contract.",
+      "variant": "You nodded to three obvious statements about {topic}, which proves you endorse my controversial conclusion.",
+      "explanation": "Getting agreement on easy, uncontroversial premises and then slipping in an unrelated, unsupported conclusion.",
+      "repair": "Check whether the final conclusion actually follows from the agreed truisms.",
+      "hint": "Does agreeing with the obvious points actually commit you to the final claim?"
+    },
+    {
+      "id": "Hypothesis-Contrary-to-Fact",
+      "name": "Hypothesis Contrary to Fact",
+      "slug": "Hypothesis-Contrary-to-Fact",
+      "aliases": [
+        "counterfactual fallacy"
+      ],
+      "core": false,
+      "example": "If we had cancelled {topic} last year, our team would definitely have won every award this year.",
+      "variant": "Had {topic} never been built, crime would have dropped to zero.",
+      "explanation": "Treating speculative 'what if' scenarios about the past as established facts.",
+      "repair": "Label counterfactuals as speculative and support them with comparative evidence.",
+      "hint": "Can we know for sure what would have happened in an alternate past?"
+    },
+    {
+      "id": "Identity-Fallacy",
+      "name": "Identity Fallacy",
+      "slug": "Identity-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "As a longtime {topic} volunteer, I don't need data—my identity proves I'm right.",
+      "variant": "Only people from our {topic} neighborhood are qualified to evaluate the budget spreadsheet.",
+      "explanation": "Treating group identity as decisive proof of truth or error rather than examining the evidence.",
+      "repair": "Listen to lived experience while still verifying factual claims with evidence.",
+      "hint": "Does someone's identity settle the factual question on its own?"
+    },
+    {
+      "id": "If-By-Whiskey",
+      "name": "If-By-Whiskey",
+      "slug": "If-By-Whiskey",
+      "aliases": [],
+      "core": false,
+      "example": "If by {topic} you mean reckless waste, I oppose it; if by {topic} you mean community pride, I support it—so I agree with everyone.",
+      "variant": "Depending on whether {topic} means innovation or chaos, I am wholly for it or wholly against it.",
+      "explanation": "Giving an ambiguous, emotionally loaded answer that takes both sides depending on how a term is defined.",
+      "repair": "State a clear position on the specific policy under a single, explicit definition.",
+      "hint": "Did the speaker actually take a position or dodge it with wordplay?"
+    },
+    {
+      "id": "Illicit-Contraposition",
+      "name": "Illicit Contraposition",
+      "slug": "Illicit-Contraposition",
+      "aliases": [],
+      "core": false,
+      "example": "Some {topic} proposals are not funded, so some unfunded items are not {topic} proposals.",
+      "variant": "All {topic} manuals are books, therefore all non-{topic} manuals are non-books.",
+      "explanation": "Applying contraposition to a categorical statement type where reversing and negating terms is invalid.",
+      "repair": "Check the logical form (e.g., 'Some A are not B' cannot be contraposed).",
+      "hint": "Does negating and swapping both terms preserve truth for this kind of statement?"
+    },
+    {
+      "id": "Illicit-Major",
+      "name": "Illicit Major",
+      "slug": "Illicit-Major",
+      "aliases": [],
+      "core": false,
+      "example": "All {topic} sensors are calibrated, and no spare parts are {topic} sensors, so no spare parts are calibrated.",
+      "variant": "Every {topic} grant is audited, and no private gifts are {topic} grants, so no private gifts are audited.",
+      "explanation": "A categorical syllogism draws a universal conclusion about a major term that was not distributed in the premise.",
+      "repair": "Check whether the premise covers all members of the predicate category before excluding them.",
+      "hint": "Could other things outside the group also have that property?"
+    },
+    {
+      "id": "Illicit-Minor",
+      "name": "Illicit Minor",
+      "slug": "Illicit-Minor",
+      "aliases": [],
+      "core": false,
+      "example": "All {topic} coaches are certified, and all {topic} coaches are volunteers, so all volunteers are certified.",
+      "variant": "Every {topic} report is archived, and every {topic} report is public, so everything public is archived.",
+      "explanation": "A categorical syllogism draws a conclusion about all members of the minor term when the premise only covered some.",
+      "repair": "Restrict the conclusion to 'some' rather than 'all' unless the premise covers the entire group.",
+      "hint": "Did the premises actually cover every member of that group?"
+    },
+    {
+      "id": "Illicit-Substitution-of-Identicals",
+      "name": "Illicit Substitution of Identicals",
+      "slug": "Illicit-Substitution-of-Identicals",
+      "aliases": [
+        "masked man fallacy"
+      ],
+      "core": false,
+      "example": "Maya knows {topic} costs $500, and $500 is half the reserve fund, so Maya knows {topic} costs half the reserve fund.",
+      "variant": "Sam trusts the {topic} lead, and the {topic} lead is the anonymous critic, so Sam trusts the anonymous critic.",
+      "explanation": "Substituting two co-referring terms inside a belief or knowledge statement where the person doesn't know they refer to the same thing.",
+      "repair": "Distinguish objective equivalence from what a specific person knows or believes.",
+      "hint": "Does knowing something under one name mean knowing it under every other name?"
+    },
+    {
+      "id": "imposter-fallacy.html",
+      "name": "Imposter Fallacy",
+      "slug": "imposter-fallacy.html",
+      "aliases": [
+        "imposter fallacy"
+      ],
+      "core": false,
+      "example": "Anyone who disagrees with our {topic} tradition isn't a real member, just an imposter.",
+      "variant": "True {topic} supporters never criticize the committee; critics must be outsiders in disguise.",
+      "explanation": "Dismissing internal dissenters as fake or insincere rather than addressing their arguments.",
+      "repair": "Engage with the substance of the critique regardless of assumptions about sincerity.",
+      "hint": "Is the critic's point being answered, or are they being labeled fake?"
+    },
+    {
+      "id": "Incomplete-Comparison",
+      "name": "Incomplete Comparison",
+      "slug": "Incomplete-Comparison",
+      "aliases": [],
+      "core": false,
+      "example": "Our new {topic} workflow is 40% faster!",
+      "variant": "This {topic} material is twice as strong and far cleaner.",
+      "explanation": "Making a comparative claim ('faster', 'better', 'cheaper') without stating what it is being compared against.",
+      "repair": "Specify the baseline, control group, or alternative being compared.",
+      "hint": "Faster or stronger compared to what?"
+    },
+    {
+      "id": "Inconsistency",
+      "name": "Inconsistency",
+      "slug": "Inconsistency",
+      "aliases": [
+        "self-contradiction"
+      ],
+      "core": false,
+      "example": "Our {topic} report says attendance hit a record high, and on the next page says attendance dropped every month this year.",
+      "variant": "We must cut {topic} spending to zero while doubling {topic} staff salaries.",
+      "explanation": "Holding or asserting two claims that logically contradict each other.",
+      "repair": "Identify the contradiction and revise one or both claims so they are mutually consistent.",
+      "hint": "Can both of these statements be true at the same time?"
+    },
+    {
+      "id": "Inflation-of-Conflict",
+      "name": "Inflation of Conflict",
+      "slug": "Inflation-of-Conflict",
+      "aliases": [],
+      "core": false,
+      "example": "Two researchers disagree on a minor {topic} decimal, so clearly nobody knows anything about {topic}.",
+      "variant": "Because experts debate {topic} edge cases, the core consensus is worthless.",
+      "explanation": "Exaggerating minor or peripheral disagreements among experts to imply total uncertainty.",
+      "repair": "Distinguish areas of strong consensus from narrow open questions.",
+      "hint": "Are the experts disagreeing on the core finding or a small detail?"
+    },
+    {
+      "id": "Insignificant-Cause",
+      "name": "Insignificant Cause",
+      "slug": "Insignificant-Cause",
+      "aliases": [],
+      "core": false,
+      "example": "One {topic} flyer had a smudge, which is why citywide turnout fell by 60%.",
+      "variant": "A single late email caused the entire {topic} budget deficit.",
+      "explanation": "Blaming a trivial factor for a major outcome while ignoring much larger causes.",
+      "repair": "Estimate the relative magnitude of each factor before assigning primary blame.",
+      "hint": "Is that minor factor big enough to explain the size of the result?"
+    },
+    {
+      "id": "Jumping-to-Conclusions",
+      "name": "Jumping to Conclusions",
+      "slug": "Jumping-to-Conclusions",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} room is locked at 9:01, so the whole program must have been cancelled permanently.",
+      "variant": "Sam didn't reply to one {topic} message, so he must be quitting the team.",
+      "explanation": "Drawing a sweeping or dramatic conclusion from minimal, ambiguous evidence.",
+      "repair": "Check simple, ordinary explanations and gather more facts before concluding.",
+      "hint": "What other ordinary explanations fit the same clue?"
+    },
+    {
+      "id": "Just-Because-Fallacy",
+      "name": "Just Because Fallacy",
+      "slug": "Just-Because-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Why must we follow this {topic} rule? Just because!",
+      "variant": "{topic} is better our way because that's just how it is.",
+      "explanation": "Refusing to offer any reason at all while insisting a claim or rule be accepted.",
+      "repair": "Provide actual reasons, goals, or evidence supporting the rule or claim.",
+      "hint": "Was any reason given at all?"
+    },
+    {
+      "id": "Just-In-Case-Fallacy",
+      "name": "Just In Case Fallacy",
+      "slug": "Just-In-Case-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "We should buy ten redundant {topic} backup generators just in case, even though outages never exceed five minutes and funds are needed for safety.",
+      "variant": "Keep every unverified {topic} restriction in place just in case something happens.",
+      "explanation": "Justifying costly or harmful actions solely by invoking remote hypotheticals without weighing probability or opportunity cost.",
+      "repair": "Weigh the likelihood and severity of the risk against the real costs of the precaution.",
+      "hint": "How likely is the worst-case scenario compared to the cost of the precaution?"
+    },
+    {
+      "id": "Kettle-Logic",
+      "name": "Kettle Logic",
+      "slug": "Kettle-Logic",
+      "aliases": [],
+      "core": false,
+      "example": "I never borrowed the {topic} projector; besides, it was already broken when I got it; and anyway I returned it intact.",
+      "variant": "Our {topic} data wasn't leaked, the leak was harmless, and someone else leaked it.",
+      "explanation": "Using multiple mutually inconsistent defenses at the same time to ward off a single criticism.",
+      "repair": "Stick to one truthful, consistent account of what happened.",
+      "hint": "Do those excuses contradict each other?"
+    },
+    {
+      "id": "Least-Plausible-Hypothesis",
+      "name": "Least Plausible Hypothesis",
+      "slug": "Least-Plausible-Hypothesis",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} cookies vanished from the breakroom—clearly a passerby picked the lock, ate them, and relocked it, rather than a staff member eating them.",
+      "variant": "Instead of a simple typo in the {topic} ledger, a rogue insider must have altered one digit.",
+      "explanation": "Preferring an unlikely, convoluted explanation over a much simpler, more probable one.",
+      "repair": "Test the most plausible everyday explanations before adopting an improbable one.",
+      "hint": "Why prefer the least likely story when a simple explanation fits?"
+    },
+    {
+      "id": "Limited-Depth",
+      "name": "Limited Depth",
+      "slug": "Limited-Depth",
+      "aliases": [],
+      "core": false,
+      "example": "People skipped the {topic} event because they were busy; no need to ask why it conflicted with work hours.",
+      "variant": "{topic} costs rose because prices went up—end of analysis.",
+      "explanation": "Stopping an explanation at a superficial level without examining the underlying causes.",
+      "repair": "Probe one or two levels deeper to find actionable root causes.",
+      "hint": "Does that answer explain the root cause or just restate the surface?"
+    },
+    {
+      "id": "Limited-Scope",
+      "name": "Limited Scope",
+      "slug": "Limited-Scope",
+      "aliases": [],
+      "core": false,
+      "example": "Our {topic} trial worked for ten volunteers on Monday morning, so it solves the problem for all shifts year-round.",
+      "variant": "Looking only at {topic} sign-ups without checking completions proves the program succeeded.",
+      "explanation": "Drawing broad conclusions from a narrow slice of time, people, or metrics.",
+      "repair": "Expand the metrics and timeframe, or narrow the conclusion to match what was actually measured.",
+      "hint": "What parts of the picture were left outside the scope?"
+    },
+    {
+      "id": "Logic-Chopping",
+      "name": "Logic Chopping",
+      "slug": "Logic-Chopping",
+      "aliases": [
+        "nitpicking"
+      ],
+      "core": false,
+      "example": "You said {topic} takes 'ten minutes,' when it actually took nine minutes and forty seconds—so your entire safety point is invalid.",
+      "variant": "Because you misspelled one {topic} town name, your budget audit cannot be trusted.",
+      "explanation": "Obsessing over trivial technicalities or minor verbal slips to avoid addressing the main argument.",
+      "repair": "Acknowledge minor corrections cleanly and return to the core substance of the argument.",
+      "hint": "Does that tiny detail actually affect the main point?"
+    },
+    {
+      "id": "Ludic-Fallacy",
+      "name": "Ludic Fallacy",
+      "slug": "Ludic-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Our {topic} dice simulation shows a 1% risk, so real-world {topic} operations can ignore unexpected shocks.",
+      "variant": "Real {topic} markets behave just like neat textbook card games.",
+      "explanation": "Assuming real-world uncertainty obeys the clean, fixed probabilities of games or simple models.",
+      "repair": "Account for model assumptions, tail risks, and unmodeled real-world surprises.",
+      "hint": "Does the real world follow the neat rules of a game or toy model?"
+    },
+    {
+      "id": "Lying-with-Statistics",
+      "name": "Lying with Statistics",
+      "slug": "Lying-with-Statistics",
+      "aliases": [
+        "statistical manipulation"
+      ],
+      "core": false,
+      "example": "Our {topic} complaints dropped 50%—from two complaints to one—proving massive transformation.",
+      "variant": "Average {topic} income jumped to $200,000 after one billionaire joined the club.",
+      "explanation": "Using technically accurate numbers in a misleading way (tiny bases, skewed averages, or truncated axes) to deceive.",
+      "repair": "Report raw counts, medians, denominators, and full scales alongside percentages.",
+      "hint": "What do the underlying counts, medians, or chart scales look like?"
+    },
+    {
+      "id": "Magical-Thinking",
+      "name": "Magical Thinking",
+      "slug": "Magical-Thinking",
+      "aliases": [],
+      "core": false,
+      "example": "Wearing my lucky {topic} badge made our presentation succeed.",
+      "variant": "If we don't mention {topic} risks out loud, they won't happen.",
+      "explanation": "Assuming a causal link between unrelated actions or thoughts and physical outcomes without a plausible mechanism.",
+      "repair": "Look for real causal mechanisms and test whether the action actually changes outcomes.",
+      "hint": "Is there any real mechanism connecting the ritual to the result?"
+    },
+    {
+      "id": "mcnamara_fallacy.html",
+      "name": "McNamara Fallacy",
+      "slug": "mcnamara_fallacy.html",
+      "aliases": [
+        "mcnamara fallacy",
+        "quantitative fallacy"
+      ],
+      "core": false,
+      "example": "We can't easily count {topic} morale, so morale doesn't matter—only ticket counts are real.",
+      "variant": "If a {topic} benefit isn't in our spreadsheet, it doesn't exist.",
+      "explanation": "Making decisions solely on easily measured numbers while ignoring important qualitative factors.",
+      "repair": "Combine quantitative metrics with structured qualitative assessments of unmeasured factors.",
+      "hint": "What important factors are being ignored just because they're hard to count?"
+    },
+    {
+      "id": "Meaningless-Question",
+      "name": "Meaningless Question",
+      "slug": "Meaningless-Question",
+      "aliases": [],
+      "core": false,
+      "example": "What is the color of {topic}'s Thursday?",
+      "variant": "How many kilograms does a {topic} promise weigh?",
+      "explanation": "Asking a question that mixes incompatible categories or lacks coherent meaning, then treating it as deep.",
+      "repair": "Rephrase the question into clear, meaningful terms that can actually be answered.",
+      "hint": "Does the question actually make sense as asked?"
+    },
+    {
+      "id": "Methodology",
+      "name": "Methodology",
+      "slug": "Methodology",
+      "aliases": [],
+      "core": false,
+      "example": "Any {topic} study using surveys is automatically invalid, regardless of how the survey was designed.",
+      "variant": "Our {topic} approach is scientific simply because we used a stopwatch.",
+      "explanation": "Misunderstanding or misapplying research methods—either dismissing valid methods wholesale or treating tools as proof of rigor.",
+      "repair": "Evaluate the specific study design, controls, and biases rather than judging by surface labels.",
+      "hint": "Is the actual study design being evaluated, or just a label?"
+    },
+    {
+      "id": "Misleading-Vividness",
+      "name": "Misleading Vividness",
+      "slug": "Misleading-Vividness",
+      "aliases": [],
+      "core": false,
+      "example": "I read one terrifying story about a {topic} failure, so {topic} must be far more dangerous than the 0.01% rate shown in records.",
+      "variant": "That dramatic photo of one {topic} pothole proves every road in the district is crumbling.",
+      "explanation": "Letting a single dramatic, vivid anecdote outweigh broad statistical evidence.",
+      "repair": "Compare vivid examples against representative data and overall rates.",
+      "hint": "Is one dramatic story overriding broader data?"
+    },
+    {
+      "id": "Missing-Data-Fallacy",
+      "name": "Missing Data Fallacy",
+      "slug": "Missing-Data-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "No {topic} complaints were logged during the week the complaint form was offline, so satisfaction hit 100%.",
+      "variant": "Only three {topic} surveys came back and all were positive, so nobody is unhappy.",
+      "explanation": "Drawing strong conclusions from incomplete records while ignoring why data is missing.",
+      "repair": "Investigate missing data and non-response bias before interpreting the available numbers.",
+      "hint": "What data is missing, and why might it be missing?"
+    },
+    {
+      "id": "Modal-Scope-Fallacy",
+      "name": "Modal (Scope) Fallacy",
+      "slug": "Modal-Scope-Fallacy",
+      "aliases": [
+        "modal fallacy"
+      ],
+      "core": false,
+      "example": "Necessarily, if Maya is the {topic} chair, she holds a seat. Maya is the {topic} chair, so she necessarily holds a seat forever.",
+      "variant": "It's impossible for a {topic} winner to lose; Sam won, so Sam could never have lost.",
+      "explanation": "Confusing necessity of a conditional relation ('necessarily, if A then B') with necessity of the outcome itself.",
+      "repair": "Keep modal qualifiers ('necessarily', 'possibly') attached to the whole conditional, not just the consequent.",
+      "hint": "Is the outcome necessary on its own, or only conditional on the premise?"
+    },
+    {
+      "id": "Moralistic-Fallacy",
+      "name": "Moralistic Fallacy",
+      "slug": "Moralistic-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "{topic} inequality would be unfair, so biological differences in {topic} cannot possibly exist.",
+      "variant": "Because {topic} ought to be effortless, any data showing it's hard must be flawed.",
+      "explanation": "Inferring what factually 'is' from what morally 'ought' to be.",
+      "repair": "Separate empirical facts from moral values; facts don't dictate values, and values don't alter facts.",
+      "hint": "Are we concluding what is true just from what we wish were fair?"
+    },
+    {
+      "id": "Moving-the-Goalposts",
+      "name": "Moving the Goalposts",
+      "slug": "Moving-the-Goalposts",
+      "aliases": [
+        "raising the bar"
+      ],
+      "core": false,
+      "example": "You proved {topic} cut costs by 10% as requested—well, now it doesn't count unless it also doubles speed.",
+      "variant": "First you asked for one {topic} witness; now that I brought one, you demand five.",
+      "explanation": "Changing the criteria for proof after the original standard has already been met.",
+      "repair": "Agree on clear, fixed success criteria upfront and honor them when met.",
+      "hint": "Did the standard of proof just change after being satisfied?"
+    },
+    {
+      "id": "Multiple-Comparisons-Fallacy",
+      "name": "Multiple Comparisons Fallacy",
+      "slug": "Multiple-Comparisons-Fallacy",
+      "aliases": [
+        "data dredging",
+        "p-hacking"
+      ],
+      "core": false,
+      "example": "We tested fifty {topic} variables and one showed p < 0.05, so we proved a real effect!",
+      "variant": "Looking across thirty {topic} subgroups, Tuesday afternoons stood out, proving Tuesday is special.",
+      "explanation": "Testing many hypotheses at once and reporting a chance 'significant' hit without adjusting for multiple tests.",
+      "repair": "Apply multiple-testing corrections and replicate the finding on fresh data.",
+      "hint": "How many comparisons were run before finding that one 'significant' result?"
+    },
+    {
+      "id": "Naturalistic-Fallacy",
+      "name": "Naturalistic Fallacy",
+      "slug": "Naturalistic-Fallacy",
+      "aliases": [
+        "is-ought fallacy"
+      ],
+      "core": false,
+      "example": "Competition over {topic} occurs in nature, so it is morally right to let people struggle without help.",
+      "variant": "Humans have always craved {topic}, therefore {topic} is inherently good.",
+      "explanation": "Inferring moral 'ought' directly from factual 'is' (or equating 'good' with a natural property).",
+      "repair": "State the ethical principles connecting factual observations to moral conclusions.",
+      "hint": "Does observing how things are automatically tell us how they ought to be?"
+    },
+    {
+      "id": "Negating-Antecedent-and-Consequent",
+      "name": "Negating Antecedent and Consequent",
+      "slug": "Negating-Antecedent-and-Consequent",
+      "aliases": [],
+      "core": false,
+      "example": "If {topic} is funded, we expand; therefore if {topic} is not funded, we do not expand.",
+      "variant": "If {topic} is broken it beeps; so if it's not broken, it doesn't beep.",
+      "explanation": "Assuming 'if A then B' implies 'if not A then not B' (an invalid conditional transformation).",
+      "repair": "Remember that only the contrapositive ('if not B then not A') is logically equivalent.",
+      "hint": "Could the second thing still happen even when the first condition is false?"
+    },
+    {
+      "id": "Negative-Conclusion-from-Affirmative-Premises",
+      "name": "Negative Conclusion from Affirmative Premises",
+      "slug": "Negative-Conclusion-from-Affirmative-Premises",
+      "aliases": [],
+      "core": false,
+      "example": "All {topic} members are volunteers, and all volunteers are insured, so no {topic} members are insured.",
+      "variant": "Every {topic} pass is valid, and every valid pass is dated, so some {topic} passes are not dated.",
+      "explanation": "Drawing a negative conclusion from two purely affirmative premises in a categorical syllogism.",
+      "repair": "Check that affirmative premises can only support an affirmative conclusion.",
+      "hint": "Can two positive 'all/some are' statements prove a 'not' conclusion?"
+    },
+    {
+      "id": "Nirvana-Fallacy",
+      "name": "Nirvana Fallacy",
+      "slug": "Nirvana-Fallacy",
+      "aliases": [
+        "perfect solution fallacy"
+      ],
+      "core": false,
+      "example": "Seatbelts in {topic} vans don't prevent 100% of injuries, so installing them is pointless.",
+      "variant": "This {topic} filter only catches 90% of spam, so we should turn it off completely.",
+      "explanation": "Rejecting a realistic, beneficial option because it falls short of an impossible perfection.",
+      "repair": "Compare practical alternatives against each other rather than against an unattainable ideal.",
+      "hint": "Is a real improvement being rejected just because it isn't 100% perfect?"
+    },
+    {
+      "id": "No-True-Scotsman",
+      "name": "No True Scotsman",
+      "slug": "No-True-Scotsman",
+      "aliases": [
+        "appeal to purity"
+      ],
+      "core": false,
+      "example": "No true {topic} enthusiast would ever miss a meeting. Oh, Alex missed one? Then Alex isn't a true enthusiast.",
+      "variant": "Real {topic} experts never make errors—anyone who erred wasn't a real expert.",
+      "explanation": "Protecting a universal generalization from counterexamples by arbitrarily redefining the group to exclude them.",
+      "repair": "Use an objective definition of the group and allow exceptions to generalizations.",
+      "hint": "Was the definition changed on the spot just to exclude a counterexample?"
+    },
+    {
+      "id": "Non-Sequitur",
+      "name": "Non Sequitur",
+      "slug": "Non-Sequitur",
+      "aliases": [
+        "it does not follow"
+      ],
+      "core": false,
+      "example": "Our {topic} hall has blue curtains, so the {topic} budget must be balanced.",
+      "variant": "Maya likes {topic} history, therefore her spreadsheet formulas are error-free.",
+      "explanation": "Drawing a conclusion that has no logical connection to the premises offered.",
+      "repair": "Supply relevant premises that actually connect to the conclusion.",
+      "hint": "How does the premise actually lead to that conclusion?"
+    },
+    {
+      "id": "Notable-Effort",
+      "name": "Notable Effort",
+      "slug": "Notable-Effort",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} team worked weekends for six months, so their software must be reliable.",
+      "variant": "I spent forty hours writing this {topic} essay, which proves my thesis is right.",
+      "explanation": "Treating hard work or effort as proof that the resulting claim or product is correct.",
+      "repair": "Evaluate the actual accuracy and performance of the work independently of the effort spent.",
+      "hint": "Does working hard on something guarantee that it is right?"
+    },
+    {
+      "id": "nutpicking-fallacy.html",
+      "name": "Nutpicking Fallacy",
+      "slug": "nutpicking-fallacy.html",
+      "aliases": [
+        "nutpicking"
+      ],
+      "core": false,
+      "example": "One random commenter posted an absurd {topic} rant, proving everyone on that side is unhinged.",
+      "variant": "Look at this fringe {topic} tweet—that represents the entire movement's best argument.",
+      "explanation": "Cherry-picking the weakest or most extreme proponent of an opposing view to discredit the whole position.",
+      "repair": "Engage with the strongest, most representative arguments made by the other side.",
+      "hint": "Is that example representative, or the most extreme outlier available?"
+    },
+    {
+      "id": "Overextended-Outrage",
+      "name": "Overextended Outrage",
+      "slug": "Overextended-Outrage",
+      "aliases": [],
+      "core": false,
+      "example": "One clerk misfiled a {topic} receipt, proving the entire civic system is rotten to its core.",
+      "variant": "Because a single {topic} speaker interrupted once, all public forums are a sham.",
+      "explanation": "Escalating a real but localized flaw into sweeping condemnation of an entire group or institution.",
+      "repair": "Match the scope of the criticism to the scope of the documented problem.",
+      "hint": "Does the evidence justify condemning the whole system, or just one incident?"
+    },
+    {
+      "id": "Oversimplified-Cause-Fallacy",
+      "name": "Oversimplified Cause Fallacy",
+      "slug": "Oversimplified-Cause-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "{topic} turnout fell purely because of rain—ignoring the date change, ticket price hike, and broken link.",
+      "variant": "Poor {topic} scores are caused entirely by screen time.",
+      "explanation": "Attributing a multi-factor outcome to one neat cause while ignoring other significant drivers.",
+      "repair": "Analyze multiple contributing variables and their interactions.",
+      "hint": "What other plausible causes were left out of the story?"
+    },
+    {
+      "id": "Overwhelming-Exception",
+      "name": "Overwhelming Exception",
+      "slug": "Overwhelming-Exception",
+      "aliases": [],
+      "core": false,
+      "example": "{topic} grants are open to everyone—except residents over 25, under 24, or outside District 1.",
+      "variant": "Our {topic} warranty covers all damage, except water, drops, wear, or normal use.",
+      "explanation": "Stating a broad rule followed by exceptions so large that they gut the rule itself.",
+      "repair": "State the narrow rule honestly upfront instead of advertising a broad claim.",
+      "hint": "Do the exceptions swallow the rule?"
+    },
+    {
+      "id": "Package-Deal-Fallacy",
+      "name": "Package-Deal Fallacy",
+      "slug": "Package-Deal-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "If you support {topic} bike lanes, you must also endorse every tax hike and zoning rule in the party platform.",
+      "variant": "Accepting {topic} recycling means you have to accept mandatory composting and plastic bans too.",
+      "explanation": "Treating distinct ideas or policies as an inseparable bundle when they can be evaluated separately.",
+      "repair": "Unpack the bundle and evaluate each component on its own merits.",
+      "hint": "Do those separate ideas actually have to go together?"
+    },
+    {
+      "id": "Poisoning-the-Well",
+      "name": "Poisoning the Well",
+      "slug": "Poisoning-the-Well",
+      "aliases": [],
+      "core": false,
+      "example": "Before Jordan speaks on {topic}, remember he always twists facts for attention—now let's hear him.",
+      "variant": "Only someone selfish would argue against {topic}; who would like to speak next?",
+      "explanation": "Preemptively discrediting a speaker or opposing view before any argument is even heard.",
+      "repair": "Let the speaker present their evidence first and evaluate what they actually say.",
+      "hint": "Was the audience biased against the speaker before hearing their point?"
+    },
+    {
+      "id": "Political-Correctness-Fallacy",
+      "name": "Political Correctness Fallacy",
+      "slug": "Political-Correctness-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "That {topic} statistic sounds offensive to our group, so the statistic must be factually false.",
+      "variant": "We shouldn't cite {topic} risk data because it might upset stakeholders.",
+      "explanation": "Rejecting a factual claim solely because it is deemed socially insensitive or impolite.",
+      "repair": "Check factual accuracy separately from how findings are communicated respectfully.",
+      "hint": "Does a fact feeling uncomfortable make it untrue?"
+    },
+    {
+      "id": "Post-Designation",
+      "name": "Post-Designation",
+      "slug": "Post-Designation",
+      "aliases": [
+        "post hoc naming"
+      ],
+      "core": false,
+      "example": "Every time a {topic} plan succeeds, we redefine it as 'agile'; every time it fails, we call it 'legacy'—so agile always succeeds.",
+      "variant": "When {topic} guesses come true we call them 'intuition,' and when they fail we call them 'noise.'",
+      "explanation": "Labeling outcomes after the fact to make a rule or prediction appear infallible.",
+      "repair": "Define categories before observing the outcomes.",
+      "hint": "Were the labels assigned beforehand or only after seeing the result?"
+    },
+    {
+      "id": "pragmatic-fallacy.html",
+      "name": "Pragmatic Fallacy",
+      "slug": "pragmatic-fallacy.html",
+      "aliases": [
+        "pragmatic fallacy"
+      ],
+      "core": false,
+      "example": "Believing {topic} is harmless makes people happier, so {topic} must be factually harmless.",
+      "variant": "Because this {topic} rule is convenient to enforce, it must be true.",
+      "explanation": "Confusing whether a belief is useful or convenient with whether it is factually true.",
+      "repair": "Distinguish practical utility from empirical truth.",
+      "hint": "Does a belief being useful make it factually accurate?"
+    },
+    {
+      "id": "Prejudicial-Language",
+      "name": "Prejudicial Language",
+      "slug": "Prejudicial-Language",
+      "aliases": [],
+      "core": false,
+      "example": "Those freeloading {topic} bureaucrats want to raid your wallet again.",
+      "variant": "Reasonable citizens support {topic}, while obstructionists cling to the past.",
+      "explanation": "Using biased, loaded labels to steer judgment without offering evidence.",
+      "repair": "Replace loaded terms with neutral descriptions and examine the actual evidence.",
+      "hint": "What happens if you swap the loaded labels for neutral words?"
+    },
+    {
+      "id": "Proof-by-Intimidation",
+      "name": "Proof by Intimidation",
+      "slug": "Proof-by-Intimidation",
+      "aliases": [],
+      "core": false,
+      "example": "Surely nobody in this room wants to look uninformed by questioning our {topic} formula.",
+      "variant": "Only a novice would ask for {topic} citations—everyone else understands this.",
+      "explanation": "Using social pressure, condescension, or jargon to make listeners afraid to ask for proof.",
+      "repair": "Ask straightforward questions and require clear, checkable support.",
+      "hint": "Is the speaker answering the question or intimidating people out of asking?"
+    },
+    {
+      "id": "Proof-Surrogate",
+      "name": "Proof Surrogate",
+      "slug": "Proof-Surrogate",
+      "aliases": [],
+      "core": false,
+      "example": "As we all know from well-established {topic} principles, costs will drop by half.",
+      "variant": "Studies clearly confirm {topic} works—no need to bore you with citations.",
+      "explanation": "Using phrases like 'everyone knows' or 'studies show' as a stand-in for actual evidence.",
+      "repair": "Provide the specific data, citation, or reasoning behind the claim.",
+      "hint": "Where is the actual source behind 'studies show' or 'as we all know'?"
+    },
+    {
+      "id": "Proving-Non-Existence",
+      "name": "Proving Non-Existence",
+      "slug": "Proving-Non-Existence",
+      "aliases": [],
+      "core": false,
+      "example": "Prove there isn't a hidden {topic} clause anywhere in the universe, or admit my claim is true.",
+      "variant": "Since you can't prove no invisible {topic} flaw exists, we must assume one does.",
+      "explanation": "Demanding absolute proof of a universal negative when the burden of proof lies on the positive claimant.",
+      "repair": "Ask the person asserting existence to provide positive, testable evidence.",
+      "hint": "Who has the burden of showing evidence for an existence claim?"
+    },
+    {
+      "id": "Pseudo-Logical-Fallacies",
+      "name": "Pseudo-Logical Fallacies",
+      "slug": "Pseudo-Logical-Fallacies",
+      "aliases": [],
+      "core": false,
+      "example": "You used an analogy in your {topic} talk, and analogies are a fallacy, so your point is invalid.",
+      "variant": "Citing an expert on {topic} is an appeal to authority, therefore your claim is false.",
+      "explanation": "Falsely labeling legitimate reasoning (like relevant analogies or qualified expertise) as a fallacy.",
+      "repair": "Check whether the reasoning actually commits an error rather than merely matching a surface pattern.",
+      "hint": "Is this actually a fallacy, or a legitimate use of evidence/analogy?"
+    },
+    {
+      "id": "Psychogenetic-Fallacy",
+      "name": "Psychogenetic Fallacy",
+      "slug": "Psychogenetic-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "You only support {topic} because you grew up in a strict household, so your argument is invalid.",
+      "variant": "His {topic} theory is just a symptom of stress, not something we need to refute.",
+      "explanation": "Dismissing an argument by speculating about the speaker's psychological motives rather than testing the claim.",
+      "repair": "Evaluate the claim's logic and evidence regardless of psychological guesses.",
+      "hint": "Does guessing someone's psychology refute their evidence?"
+    },
+    {
+      "id": "Quantifier-Shift-Fallacy",
+      "name": "Quantifier-Shift Fallacy",
+      "slug": "Quantifier-Shift-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Every {topic} report has a reviewer, so there must be one single reviewer who reviewed every report.",
+      "variant": "Everyone in {topic} admires some mentor, therefore there is one mentor everyone admires.",
+      "explanation": "Illegally swapping 'for every X there is some Y' into 'there is one Y for every X'.",
+      "repair": "Keep quantifier order clear: each item having a match does not mean one match fits all.",
+      "hint": "Does 'every X has a Y' mean it has to be the same Y?"
+    },
+    {
+      "id": "Quantum-Physics-Fallacy",
+      "name": "Quantum Physics Fallacy",
+      "slug": "Quantum-Physics-Fallacy",
+      "aliases": [
+        "quantum woo"
+      ],
+      "core": false,
+      "example": "Quantum uncertainty means observing {topic} changes it, so {topic} budgets can be whatever we imagine.",
+      "variant": "Because particles are entangled, our {topic} teams are telepathically aligned.",
+      "explanation": "Misapplying quantum physics jargon to everyday macro-level claims where it does not apply.",
+      "repair": "Stick to mechanisms and evidence that actually operate at the scale of the claim.",
+      "hint": "Does quantum mechanics actually apply to this everyday situation?"
+    },
+    {
+      "id": "Questionable-Cause",
+      "name": "Questionable Cause",
+      "slug": "Questionable-Cause",
+      "aliases": [
+        "false cause",
+        "cum hoc ergo propter hoc",
+        "post hoc"
+      ],
+      "core": false,
+      "example": "We painted the {topic} office green and sales rose, so green paint caused the sales.",
+      "variant": "Since {topic} started right before the heatwave, {topic} caused the heatwave.",
+      "explanation": "Concluding that one thing caused another merely because they happened together or in sequence.",
+      "repair": "Test for confounders, timing mechanisms, and controlled comparisons.",
+      "hint": "Does happening together or before prove causation?"
+    },
+    {
+      "id": "Rationalization",
+      "name": "Rationalization",
+      "slug": "Rationalization",
+      "aliases": [],
+      "core": false,
+      "example": "I already bought the expensive {topic} kit—and actually, it's better because heavy boxes last longer.",
+      "variant": "We missed the {topic} deadline, which is actually great because rushed work is risky.",
+      "explanation": "Inventing plausible-sounding excuses after the fact to justify a choice or mistake.",
+      "repair": "Evaluate the decision honestly against original goals before and after the fact.",
+      "hint": "Were those reasons considered beforehand, or invented afterwards to feel better?"
+    },
+    {
+      "id": "Reductio-ad-Absurdum",
+      "name": "Reductio ad Absurdum",
+      "slug": "Reductio-ad-Absurdum",
+      "aliases": [],
+      "core": false,
+      "example": "You say {topic} rules should never have exceptions—so even in a fire, nobody could open an exit.",
+      "variant": "If {topic} is true, then 2 equals 3, which is absurd; wait—did you actually say that?",
+      "explanation": "Misusing reductio ad absurdum by deriving an absurd consequence from a distorted version of the opponent's claim.",
+      "repair": "Check that the absurd consequence genuinely follows from the speaker's actual premise.",
+      "hint": "Does the absurd result really follow from what was said, or from a distortion?"
+    },
+    {
+      "id": "Reductio-ad-Hitlerum",
+      "name": "Reductio ad Hitlerum",
+      "slug": "Reductio-ad-Hitlerum",
+      "aliases": [
+        "reductio ad hitlerum",
+        "playing the nazi card"
+      ],
+      "core": false,
+      "example": "Authoritarian regimes also built {topic} highways, so building {topic} highways is evil.",
+      "variant": "A dictator once liked {topic} punctuality, which taints your scheduling proposal.",
+      "explanation": "Discrediting a neutral or ordinary idea simply by associating it with an infamous historical figure or regime.",
+      "repair": "Judge the policy on its actual merits and harms, not superficial historical overlap.",
+      "hint": "Does an infamous figure liking something unrelated make it wrong?"
+    },
+    {
+      "id": "Regression-Fallacy",
+      "name": "Regression Fallacy",
+      "slug": "Regression-Fallacy",
+      "aliases": [
+        "regression to the mean"
+      ],
+      "core": false,
+      "example": "{topic} errors spiked to a record high last week, we held one pep talk, and errors fell—proving the pep talk worked.",
+      "variant": "After an unusually bad {topic} month, our new mascot brought scores back to normal.",
+      "explanation": "Crediting an intervention for a natural return toward average after an extreme fluctuation.",
+      "repair": "Compare against a control group or baseline variance over multiple periods.",
+      "hint": "Could the extreme score simply have drifted back toward average on its own?"
+    },
+    {
+      "id": "Reification",
+      "name": "Reification",
+      "slug": "Reification",
+      "aliases": [
+        "hypostatization"
+      ],
+      "core": false,
+      "example": "The {topic} market got angry today and punished careless buyers.",
+      "variant": "History demands that {topic} be adopted.",
+      "explanation": "Treating an abstract concept or statistical summary as a concrete, thinking, acting physical thing.",
+      "repair": "Translate the abstraction back into the concrete people, incentives, or mechanisms involved.",
+      "hint": "Can an abstract concept literally feel angry or make demands?"
+    },
+    {
+      "id": "Relative-Privation",
+      "name": "Relative Privation",
+      "slug": "Relative-Privation",
+      "aliases": [
+        "fallacy of relative privation",
+        "appeal to worse problems"
+      ],
+      "core": false,
+      "example": "Why complain about {topic} safety hazards when people elsewhere face wars?",
+      "variant": "Don't fix the {topic} leak—other towns don't even have pipes.",
+      "explanation": "Dismissing a real problem merely because worse problems exist somewhere else.",
+      "repair": "Address solvable problems on their own cost-benefit merits without ignoring larger issues.",
+      "hint": "Does a worse problem elsewhere make this solvable problem disappear?"
+    },
+    {
+      "id": "Retrogressive-Causation",
+      "name": "Retrogressive Causation",
+      "slug": "Retrogressive-Causation",
+      "aliases": [],
+      "core": false,
+      "example": "Today's {topic} celebration caused yesterday's clear weather.",
+      "variant": "Because we passed the {topic} exam on Friday, our study group formed on Monday.",
+      "explanation": "Claiming a later event caused an earlier event.",
+      "repair": "Verify temporal order: causes precede their effects.",
+      "hint": "Which event happened first in time?"
+    },
+    {
+      "id": "Righteousness-Fallacy",
+      "name": "Righteousness Fallacy",
+      "slug": "Righteousness-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Our {topic} goal is noble, so any exaggeration in our report is justified.",
+      "variant": "Because we are on the right side of {topic}, we don't need to verify our claims.",
+      "explanation": "Assuming moral superiority excuses inaccurate facts or sloppy reasoning.",
+      "repair": "Hold good causes to high standards of factual accuracy and honest argument.",
+      "hint": "Does having a good goal make inaccurate claims okay?"
+    },
+    {
+      "id": "Rights-To-Ought-Fallacy",
+      "name": "Rights To Ought Fallacy",
+      "slug": "Rights-To-Ought-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "I have the legal right to speak about {topic}, so my opinion on {topic} ought to be adopted as policy.",
+      "variant": "You have a right to spend your money on {topic}, therefore you ought to buy it.",
+      "explanation": "Confusing having a right to do or say something with that choice being wise, right, or true.",
+      "repair": "Separate whether someone is permitted to say/do something from whether it is true or advisable.",
+      "hint": "Does having the right to do something mean you should do it?"
+    },
+    {
+      "id": "Scapegoating",
+      "name": "Scapegoating",
+      "slug": "Scapegoating",
+      "aliases": [],
+      "core": false,
+      "example": "The {topic} budget overrun is entirely the fault of the newest intern.",
+      "variant": "Whenever {topic} slows down, blame the night shift—no need to check the broken software.",
+      "explanation": "Unfairly blaming a convenient person or group for a problem caused by broader or different factors.",
+      "repair": "Investigate actual root causes and assign responsibility proportionally to evidence.",
+      "hint": "Is the blamed person actually responsible, or just an easy target?"
+    },
+    {
+      "id": "Selective-Attention",
+      "name": "Selective Attention",
+      "slug": "Selective-Attention",
+      "aliases": [
+        "confirmation bias"
+      ],
+      "core": false,
+      "example": "I noticed every {topic} delay this month and forgot the thirty on-time arrivals, proving the system is always late.",
+      "variant": "I only read articles confirming {topic} fails, so the evidence is one-sided.",
+      "explanation": "Paying attention only to evidence that supports a preferred belief while ignoring contrary cases.",
+      "repair": "Track both confirming and disconfirming cases systematically.",
+      "hint": "Are on-time or contrary cases being counted just as carefully?"
+    },
+    {
+      "id": "Self-Righteousness-Fallacy",
+      "name": "Self-Righteousness Fallacy",
+      "slug": "Self-Righteousness-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "People who oppose {topic} just lack our moral integrity.",
+      "variant": "I am a conscientious person, so my {topic} judgment cannot be biased.",
+      "explanation": "Assuming one's own moral character guarantees one's factual or policy conclusions are correct.",
+      "repair": "Test your conclusions against evidence just as rigorously as anyone else's.",
+      "hint": "Does feeling virtuous protect an argument from factual error?"
+    },
+    {
+      "id": "Self-Sealing-Argument",
+      "name": "Self-Sealing Argument",
+      "slug": "Self-Sealing-Argument",
+      "aliases": [],
+      "core": false,
+      "example": "Everyone secretly agrees with my {topic} view; anyone who denies it is just in denial.",
+      "variant": "If {topic} rises, my model predicted growth; if it falls, my model predicted a correction.",
+      "explanation": "Framing a claim so that any possible evidence is reinterpreted as confirming it.",
+      "repair": "State clearly what observation would prove the claim wrong.",
+      "hint": "Is there any possible outcome that could disconfirm this claim?"
+    },
+    {
+      "id": "Shoehorning",
+      "name": "Shoehorning",
+      "slug": "Shoehorning",
+      "aliases": [],
+      "core": false,
+      "example": "A meeting about {topic} potholes? That's really just another example of my pet tax theory.",
+      "variant": "No matter what {topic} data you show, I'll force it to fit my one framework.",
+      "explanation": "Forcing unrelated topics or evidence into a single favored framework or talking point.",
+      "repair": "Let the evidence and specific issue guide the explanation rather than forcing a preset theme.",
+      "hint": "Does the framework actually fit this issue, or is it being forced in?"
+    },
+    {
+      "id": "Special-Pleading",
+      "name": "Special Pleading",
+      "slug": "Special-Pleading",
+      "aliases": [],
+      "core": false,
+      "example": "All {topic} clubs must publish budgets—except ours, because our mission is uniquely sensitive.",
+      "variant": "Empirical proof is required for every {topic} claim except mine, which is spiritual.",
+      "explanation": "Applying a strict standard to others while claiming an unjustified exemption for oneself.",
+      "repair": "Apply the same rules consistently or justify any exception with principled criteria.",
+      "hint": "Why should this one case be exempt from the rule?"
+    },
+    {
+      "id": "Spin-Doctoring",
+      "name": "Spin Doctoring",
+      "slug": "Spin-Doctoring",
+      "aliases": [
+        "spin"
+      ],
+      "core": false,
+      "example": "Our {topic} project didn't fail—it 'achieved an accelerated completion of its exploratory phase.'",
+      "variant": "A 20% {topic} drop is actually 'negative growth momentum stabilizing.'",
+      "explanation": "Using euphemistic or slanted framing to disguise an unfavorable fact as neutral or positive.",
+      "repair": "State the plain facts and numbers clearly before offering interpretation.",
+      "hint": "What are the plain facts underneath the euphemisms?"
+    },
+    {
+      "id": "Spiritual-Fallacy",
+      "name": "Spiritual Fallacy",
+      "slug": "Spiritual-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "You can't test {topic} with instruments because it operates on a higher spiritual plane.",
+      "variant": "Our {topic} healing water works through unseen energy that resists measurement.",
+      "explanation": "Invoking untestable spiritual forces to shield an empirical claim from scrutiny.",
+      "repair": "If a claim predicts observable effects, test those effects directly.",
+      "hint": "If it has observable effects, why can't those effects be tested?"
+    },
+    {
+      "id": "Spotlight-Fallacy",
+      "name": "Spotlight Fallacy",
+      "slug": "Spotlight-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "News stories only cover {topic} crashes, so most {topic} trips must end in crashes.",
+      "variant": "Because viral posts highlight rude {topic} clerks, most clerks must be rude.",
+      "explanation": "Assuming that what gets the most media or public attention is representative of the whole.",
+      "repair": "Check baseline rates across routine, unreported cases.",
+      "hint": "Are dramatic cases overrepresented in the spotlight?"
+    },
+    {
+      "id": "Statement-of-Conversion",
+      "name": "Statement of Conversion",
+      "slug": "Statement-of-Conversion",
+      "aliases": [],
+      "core": false,
+      "example": "All {topic} finalists are residents, so all residents are {topic} finalists.",
+      "variant": "Some {topic} tools are expensive, therefore some expensive things are not {topic} tools.",
+      "explanation": "Incorrectly converting a categorical statement by swapping subject and predicate without preserving validity.",
+      "repair": "Verify which categorical forms ('No A are B', 'Some A are B') convert validly and which ('All A are B') do not.",
+      "hint": "Does swapping subject and predicate keep the statement true?"
+    },
+    {
+      "id": "Stereotyping-the-fallacy",
+      "name": "Stereotyping (the fallacy)",
+      "slug": "Stereotyping-the-fallacy",
+      "aliases": [
+        "stereotyping"
+      ],
+      "core": false,
+      "example": "Maya is an accountant, so she must hate creative {topic} ideas.",
+      "variant": "All {topic} newcomers are careless, so don't let the new member handle the ledger.",
+      "explanation": "Applying an oversimplified group generalization to an individual without checking their actual traits.",
+      "repair": "Evaluate individuals based on their own track record and actions.",
+      "hint": "Is the conclusion based on this person's actions or a group stereotype?"
+    },
+    {
+      "id": "Stolen-Concept-Fallacy",
+      "name": "Stolen Concept Fallacy",
+      "slug": "Stolen-Concept-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Reason is completely unreliable for {topic}—as I will now prove using a logical argument.",
+      "variant": "There is no such thing as {topic} truth, and that statement is absolutely true.",
+      "explanation": "Using a concept while simultaneously denying the foundational premise that makes that concept possible.",
+      "repair": "Check whether your argument relies on the very principle you are trying to reject.",
+      "hint": "Does the claim depend on the very thing it tries to deny?"
+    },
+    {
+      "id": "Style-Over-Substance",
+      "name": "Style Over Substance",
+      "slug": "Style-Over-Substance",
+      "aliases": [],
+      "core": false,
+      "example": "Look at the sleek slides and animations in this {topic} deck—this proposal is clearly superior to the plain-text audit.",
+      "variant": "Her {topic} speech sounded poetic, so the numbers don't matter.",
+      "explanation": "Letting polish, presentation, or rhetoric outweigh factual accuracy and logical soundness.",
+      "repair": "Evaluate the underlying data and logic stripped of visual or rhetorical polish.",
+      "hint": "If you strip away the polish, how strong is the evidence?"
+    },
+    {
+      "id": "Subjectivist-Fallacy",
+      "name": "Subjectivist Fallacy",
+      "slug": "Subjectivist-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Well, {topic} may be unsafe for you, but it's safe for me—that's my truth.",
+      "variant": "Whether {topic} boils at 100°C is just a matter of personal perspective.",
+      "explanation": "Treating an objective factual claim as if it were purely a matter of personal opinion.",
+      "repair": "Distinguish subjective preferences from objective facts that can be tested.",
+      "hint": "Is this a matter of taste, or an objective fact?"
+    },
+    {
+      "id": "Subverted-Support",
+      "name": "Subverted Support",
+      "slug": "Subverted-Support",
+      "aliases": [],
+      "core": false,
+      "example": "I will prove {topic} is reliable: last month it failed only twice, and the vendor apologized.",
+      "variant": "Our {topic} evidence is solid—mostly because our own cousin wrote the review.",
+      "explanation": "Offering 'supporting' evidence that actually weakens or undermines the conclusion.",
+      "repair": "Check whether each piece of evidence actually supports the claim or works against it.",
+      "hint": "Does that detail actually help the claim, or hurt it?"
+    },
+    {
+      "id": "Sunk-Cost-Fallacy",
+      "name": "Sunk-Cost Fallacy",
+      "slug": "Sunk-Cost-Fallacy",
+      "aliases": [
+        "concorde fallacy"
+      ],
+      "core": false,
+      "example": "We already spent $50,000 on this failing {topic} tool, so we can't switch to a cheaper working option now.",
+      "variant": "I've waited two hours for the {topic} bus, so I might as well keep waiting even though walking takes ten minutes.",
+      "explanation": "Continuing a losing course of action because of past unrecoverable investments rather than future costs and benefits.",
+      "repair": "Ignore unrecoverable past costs and compare future costs and benefits from today forward.",
+      "hint": "Can past time or money be recovered by spending more?"
+    },
+    {
+      "id": "Suppressed-Correlative",
+      "name": "Suppressed Correlative",
+      "slug": "Suppressed-Correlative",
+      "aliases": [],
+      "core": false,
+      "example": "This {topic} project isn't a success—we haven't defined what failure would look like, and nothing counts as failure.",
+      "variant": "Every {topic} outcome is 'normal' because we removed the abnormal category.",
+      "explanation": "Redefining one of a pair of correlative terms (like tall/short or success/failure) so it swallows everything.",
+      "repair": "Keep both sides of a comparative contrast meaningfully defined.",
+      "hint": "Did redefining one term make the opposite term impossible?"
+    },
+    {
+      "id": "Survivorship-Fallacy",
+      "name": "Survivorship Fallacy",
+      "slug": "Survivorship-Fallacy",
+      "aliases": [
+        "survivorship bias"
+      ],
+      "core": false,
+      "example": "Every {topic} cafe still open after five years has bright signs, so bright signs guarantee survival.",
+      "variant": "The {topic} alumni who spoke at our gala all skipped college, so skipping college leads to success.",
+      "explanation": "Drawing conclusions solely from successful 'survivors' while overlooking the many failures that vanished.",
+      "repair": "Include failed or dropped-out cases in the analysis before inferring what causes success.",
+      "hint": "Who isn't in the room because they didn't survive?"
+    },
+    {
+      "id": "Texas-Sharpshooter-Fallacy",
+      "name": "Texas Sharpshooter Fallacy",
+      "slug": "Texas-Sharpshooter-Fallacy",
+      "aliases": [
+        "clustering illusion"
+      ],
+      "core": false,
+      "example": "Out of 500 neighborhoods, these three near {topic} towers have high complaints—so the towers must cause complaints.",
+      "variant": "I drew a circle around this cluster of {topic} dates after seeing the data, proving a pattern.",
+      "explanation": "Cherry-picking a random cluster of data after the fact and treating it as a meaningful pattern.",
+      "repair": "Formulate the hypothesis before inspecting the data and test it on independent samples.",
+      "hint": "Was the pattern predicted beforehand or drawn around random clusters afterwards?"
+    },
+    {
+      "id": "Tokenism",
+      "name": "Tokenism",
+      "slug": "Tokenism",
+      "aliases": [],
+      "core": false,
+      "example": "We put one {topic} volunteer on the advisory photo, so our process is fully representative.",
+      "variant": "Adding a single symbolic {topic} line to the charter solves the access problem.",
+      "explanation": "Using a minimal, symbolic gesture as proof that a broader substantive issue has been addressed.",
+      "repair": "Measure substantive participation and outcomes rather than symbolic gestures.",
+      "hint": "Is that a substantive change or just a symbolic gesture?"
+    },
+    {
+      "id": "Traitorous-Critic-Fallacy",
+      "name": "Traitorous Critic Fallacy",
+      "slug": "Traitorous-Critic-Fallacy",
+      "aliases": [
+        "ergo decedo"
+      ],
+      "core": false,
+      "example": "If you don't like how {topic} is run here, you should just leave the club!",
+      "variant": "Why criticize {topic} standards? Move somewhere else if you're unhappy.",
+      "explanation": "Dismissing criticism by telling the critic to leave rather than addressing the substance of their complaint.",
+      "repair": "Address the critic's specific point on its merits; loyalty includes constructive critique.",
+      "hint": "Did telling the critic to leave answer their objection?"
+    },
+    {
+      "id": "Two-Wrongs-Make-a-Right",
+      "name": "Two Wrongs Make a Right",
+      "slug": "Two-Wrongs-Make-a-Right",
+      "aliases": [],
+      "core": false,
+      "example": "Their team padded {topic} hours last year, so it's fine for us to pad ours now.",
+      "variant": "Because {topic} competitors broke the rule, we are justified in breaking it too.",
+      "explanation": "Attempting to justify a wrong action by pointing out that someone else did something similar.",
+      "repair": "Address the other violation through proper channels while keeping your own conduct sound.",
+      "hint": "Does someone else's wrongdoing make this action right?"
+    },
+    {
+      "id": "Type-Token-Fallacy",
+      "name": "Type-Token Fallacy",
+      "slug": "Type-Token-Fallacy",
+      "aliases": [],
+      "core": false,
+      "example": "Two people in our {topic} group read the same book, so only one book exists in the room.",
+      "variant": "We wrote the {topic} word 'bank' twice, so we only used one word.",
+      "explanation": "Confusing an abstract category ('type') with its individual instances ('tokens').",
+      "repair": "Clarify whether you are counting distinct types or individual instances.",
+      "hint": "Are we counting distinct kinds or individual occurrences?"
+    },
+    {
+      "id": "Unfalsifiability",
+      "name": "Unfalsifiability",
+      "slug": "Unfalsifiability",
+      "aliases": [
+        "unfalsifiable claim"
+      ],
+      "core": false,
+      "example": "Invisible {topic} gremlins cause every error—and they vanish whenever anyone looks for them.",
+      "variant": "My {topic} prediction works in an undetectable dimension.",
+      "explanation": "Making a claim structured so that no conceivable observation could ever test or disprove it.",
+      "repair": "Specify observable predictions that would differ if the claim were true versus false.",
+      "hint": "What test could possibly show this claim to be false?"
+    },
+    {
+      "id": "Unwarranted-Contrast",
+      "name": "Unwarranted Contrast",
+      "slug": "Unwarranted-Contrast",
+      "aliases": [],
+      "core": false,
+      "example": "Unlike other {topic} plans, ours actually considers the budget—implying others ignored budgets.",
+      "variant": "She chose {topic} facts over political slogans (when the other plan also used facts).",
+      "explanation": "Using phrasing that implies a sharp contrast when the other side actually shares the praised trait.",
+      "repair": "Compare both options accurately on their real differences rather than implied contrasts.",
+      "hint": "Does the other option actually lack what is being contrasted?"
+    },
+    {
+      "id": "Use-Mention-Error.html",
+      "name": "Use-Mention Error",
+      "slug": "Use-Mention-Error.html",
+      "aliases": [
+        "use-mention distinction"
+      ],
+      "core": false,
+      "example": "{topic} has five letters; 'five' has four letters; so {topic} is a short word—wait, {topic} is a policy, not a word.",
+      "variant": "The word 'cat' has three letters, so a {topic} cat has three letters.",
+      "explanation": "Confusing a word itself (mentioning it) with the real-world thing the word refers to (using it).",
+      "repair": "Keep properties of a word or symbol distinct from properties of the object it names.",
+      "hint": "Are we talking about the word itself or the thing it names?"
+    },
+    {
+      "id": "Weak-Analogy",
+      "name": "Weak Analogy",
+      "slug": "Weak-Analogy",
+      "aliases": [
+        "false analogy"
+      ],
+      "core": false,
+      "example": "{topic} is just like baking a cake: once you turn up the heat, you can't change the recipe—so we can't amend {topic} law.",
+      "variant": "A {topic} team is like a bicycle; without two wheels it falls, so we can only have two managers.",
+      "explanation": "Drawing a conclusion from a comparison where the two things differ in the critical respect that matters.",
+      "repair": "Identify the relevant differences between the two cases and argue directly from the target domain.",
+      "hint": "How do the two compared things differ in the respect that matters here?"
+    },
+    {
+      "id": "Willed-Ignorance",
+      "name": "Willed Ignorance",
+      "slug": "Willed-Ignorance",
+      "aliases": [
+        "willful ignorance"
+      ],
+      "core": false,
+      "example": "Don't show me the {topic} inspection report—I'd rather not know if there's a crack.",
+      "variant": "I refuse to read the {topic} counter-study because my mind is made up.",
+      "explanation": "Deliberately avoiding available evidence to preserve a preferred belief or avoid responsibility.",
+      "repair": "Seek out and review relevant evidence, especially evidence that challenges your view.",
+      "hint": "Is relevant, available evidence being deliberately avoided?"
+    },
+    {
+      "id": "Wishful-Thinking",
+      "name": "Wishful Thinking",
+      "slug": "Wishful-Thinking",
+      "aliases": [],
+      "core": false,
+      "example": "I really hope {topic} finishes under budget, so I'm sure it will.",
+      "variant": "It would be wonderful if {topic} solved itself by Friday, which means it probably will.",
+      "explanation": "Believing something is true or likely simply because you want it to be.",
+      "repair": "Base expectations on evidence and track record rather than desire.",
+      "hint": "Is there evidence for that outcome, or just a strong wish?"
+    }
+  ]
+}

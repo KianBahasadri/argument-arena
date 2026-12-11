@@ -138,7 +138,9 @@ async def test_profile_evidence_sample_sizes_changes_correction_and_removal(prod
     profile = await product.profiles.view(A, A.id)
     assert profile["sample_matches"] == 3 and profile["themes"]["factual"] == 3
     assert all(i["evidence"][0]["url"] and i["sample_claims"] == 1 for i in profile["history"])
-    assert len(profile["change_over_time"]) == 3 and profile["recommendations"] == ["Straw man"]
+    assert len(profile["change_over_time"]) == 3 and profile["recommendations"] == [
+        "Strawman Fallacy"
+    ]
     await product.profiles.correct(
         A,
         matches[0]["id"],
@@ -171,3 +173,42 @@ async def test_disabling_future_profile_analysis_and_edits_remove_stale_insights
     product.clock.advance(2)
     await completed(product, "casual")
     assert (await product.profiles.view(A, A.id))["sample_matches"] == 0
+
+
+async def test_legacy_training_history_canonicalizes_and_core_tier_prioritizes(product):
+    async with product.arena.repo.unit() as unit:
+        await unit.save(
+            "training_progress",
+            f"{A.guild}:{A.id}",
+            {
+                "attempts": [
+                    {
+                        "fallacy": "Ad hominem",
+                        "score": 0.4,
+                        "hints": 0,
+                        "identification": 0.5,
+                        "explanation": 0.35,
+                        "created": 1,
+                        "difficulty": 1,
+                    },
+                    {
+                        "fallacy": "Straw man",
+                        "score": 0.9,
+                        "hints": 0,
+                        "identification": 1.0,
+                        "explanation": 0.85,
+                        "created": 2,
+                        "difficulty": 1,
+                    },
+                ]
+            },
+        )
+    progress = await product.training.progress(A)
+    assert "Ad Hominem (Abusive)" in progress["by_fallacy"]
+    assert "Strawman Fallacy" in progress["by_fallacy"]
+    assert "Ad hominem" not in progress["by_fallacy"]
+    session = await product.training.start(A, "mixed")
+    assert session["prompt"]
+    async with product.arena.repo.unit() as unit:
+        saved = await product.training._current(unit, A)
+    assert saved["exercise"]["fallacy"] == "False Dilemma"

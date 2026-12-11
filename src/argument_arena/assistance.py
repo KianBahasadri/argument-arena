@@ -185,7 +185,9 @@ class Assistance:
                 or finding["quote"] not in message["content"]
             ):
                 raise ProviderError("ungrounded_fallacy")
-            text_value(finding.get("label"), 100)
+            label = text_value(finding.get("label"), 100).strip()
+            entry = find_fallacy(label)
+            finding["label"] = entry.name if entry else label
             text_value(finding.get("explanation"))
         coaching = text_value(data.get("coaching", ""))
         civility = data.get("civility", {})
@@ -249,12 +251,12 @@ class Assistance:
                     and sequence % settings[feature]["every"] == 0
                 ):
                     if feature == "fallacies" and settings[feature]["families"]:
-                        selected = [
-                            f
-                            for f in fallacies
-                            if f["label"].casefold()
-                            in {v.casefold() for v in settings[feature]["families"]}
-                        ]
+                        allowed = {
+                            (entry.name if (entry := find_fallacy(v)) else v.strip()).casefold()
+                            for v in settings[feature]["families"]
+                            if isinstance(v, str) and v.strip()
+                        }
+                        selected = [f for f in fallacies if f["label"].casefold() in allowed]
                         content = encode(selected)
                     await unit.notice(
                         match,

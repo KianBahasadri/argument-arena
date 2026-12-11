@@ -176,7 +176,12 @@ class Profiles:
                 for kind in ("factual", "value", "opinion", "definition", "prediction", "question")
             }
             needs = [need for i in insights for need in i["needs"]]
-            practice = [name for i in insights for name in i["practice"] if find_fallacy(name)]
+            practice = [
+                entry.name
+                for i in insights
+                for name in i["practice"]
+                if (entry := find_fallacy(name))
+            ]
             progress = (
                 await unit.document("training_progress", key, {"attempts": []})
                 if prefs["training"]

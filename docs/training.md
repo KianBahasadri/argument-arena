@@ -13,14 +13,21 @@ practice requires a supported fallacy. Difficulty is 1–3, and topics contain
 valid and fallacious examples across completed attempts. A battle has three
 graded turns; other modes have one.
 
-`curriculum.py` contains ten original fallacy families, aliases, teaching notes,
-repairs, hints and scenario variants. Reference links credit Bo Bennett's
+`curriculum.py` loads the packaged `data/fallacies.json` catalog (235 entries
+covering the full Logically Fallacious library, with 10 foundational `core`
+entries) containing stable IDs, canonical names, aliases, teaching notes,
+repairs, hints and scenario variants. `member_ui.py` paginates `/train` →
+Fallacy library at 20 entries per page with alphabetical sorting, search by
+name/alias/ID, and clear-search controls. Reference links credit Bo Bennett's
 Logically Fallacious; the code does not copy that site's examples. The bot's
 artwork and its generation prompt live under `assets/`.
 
-Family selection initially rotates toward the least-practiced category. After
-coverage, recent performance can guide selection. Opted-in profile recommendations
-can influence practice selection every third completed attempt. Difficulty adds
+Family selection prioritizes the 10 `core` entries for new users, then expands
+rotation across the full catalog while revisiting weak practiced categories
+without waiting for all 235 entries to be covered. Stored progress and profile
+insights under legacy short names normalize through `find_fallacy()` so history
+merges seamlessly with canonical names. Opted-in profile recommendations can
+influence practice selection every third completed attempt. Difficulty adds
 context and distractors to prepared scenarios. The public exercise omits hidden
 answers; selected practice exposes its reference link.
 

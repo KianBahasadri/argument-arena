@@ -5,7 +5,7 @@ import json
 import discord
 
 from argument_arena.competition import leaderboard
-from argument_arena.curriculum import LIBRARY
+from argument_arena.curriculum import find_fallacy, search_fallacies
 from argument_arena.match_ui import show_picker
 from argument_arena.messages import job_guidance
 from argument_arena.settings import ArenaError
@@ -174,35 +174,113 @@ async def show_training(interaction, client):
     await respond(interaction, embed, TrainingView(client, str(interaction.user.id), latest))
 
 
-async def training_library(interaction, client, *, practice=False, mode="selected"):
-    panel = Panel(client, str(interaction.user.id))
+class FallacyLibraryView(Panel):
+    def __init__(self, client, owner, *, practice=False, mode="selected", page=0, query=""):
+        super().__init__(client, owner)
+        self.practice, self.mode, self.query = practice, mode, query.strip()
+        entries = search_fallacies(self.query)
+        self.total = len(entries)
+        self.pages = max(1, (self.total + 19) // 20)
+        self.page = max(0, min(page, self.pages - 1))
+        visible = entries[self.page * 20 : (self.page + 1) * 20]
+        if visible:
+            self.select(
+                "Choose a fallacy",
+                [discord.SelectOption(label=entry.name[:100], value=entry.id) for entry in visible],
+                self.choose,
+                row=0,
+            )
+        self.button("Search fallacies", self.search, row=1)
+        if self.query:
+            self.button("Clear search", self.clear_search, row=1)
+        if self.page:
+            self.button("Previous page", self.previous, row=2)
+        if (self.page + 1) * 20 < self.total:
+            self.button("Next page", self.next_page, row=2)
 
-    async def selected(request, name):
-        entry = next(entry for entry in LIBRARY if entry.name == name)
-        if practice:
-            await training_difficulty(request, client, mode, entry.name)
-        else:
-            details = Panel(client, str(request.user.id))
+    async def choose(self, request, fallacy_id):
+        entry = find_fallacy(fallacy_id)
+        if entry is None:
+            raise ArenaError("That fallacy could not be found in the library.")
+        if self.practice:
+            await training_difficulty(request, self.client, self.mode, entry.name)
+            return
+        details = Panel(self.client, str(request.user.id))
 
-            async def start(item):
-                await training_difficulty(item, client, "selected", entry.name)
+        async def start(item):
+            await training_difficulty(item, self.client, "selected", entry.name)
 
-            details.button("Practice this fallacy", start)
-            await respond(
-                request,
-                f"**{text(entry.name)}**\nFurther reading: Bo Bennett, Logically Fallacious\n"
-                f"{entry.reference}",
-                details,
+        details.button("Practice this fallacy", start)
+        lines = [f"**{text(entry.name)}**"]
+        if entry.aliases:
+            lines.append("Aliases: " + ", ".join(text(alias) for alias in entry.aliases))
+        lines.append(f"Further reading: Bo Bennett, Logically Fallacious\n{entry.reference}")
+        await respond(request, "\n".join(lines), details)
+
+    async def search(self, request):
+        async def chosen(submit_request, values):
+            await training_library(
+                submit_request,
+                self.client,
+                practice=self.practice,
+                mode=self.mode,
+                page=0,
+                query=values["query"],
             )
 
-    panel.select(
-        "Choose a fallacy",
-        [discord.SelectOption(label=entry.name, value=entry.name) for entry in LIBRARY],
-        selected,
+        await request.response.send_modal(
+            Form(
+                self,
+                "Search fallacies",
+                [Field("query", "Name, alias, or ID", self.query, required=False, max_length=100)],
+                chosen,
+            )
+        )
+
+    async def clear_search(self, request):
+        await training_library(
+            request, self.client, practice=self.practice, mode=self.mode, page=0, query=""
+        )
+
+    async def previous(self, request):
+        await training_library(
+            request,
+            self.client,
+            practice=self.practice,
+            mode=self.mode,
+            page=self.page - 1,
+            query=self.query,
+        )
+
+    async def next_page(self, request):
+        await training_library(
+            request,
+            self.client,
+            practice=self.practice,
+            mode=self.mode,
+            page=self.page + 1,
+            query=self.query,
+        )
+
+
+async def training_library(
+    interaction, client, *, practice=False, mode="selected", page=0, query=""
+):
+    panel = FallacyLibraryView(
+        client, str(interaction.user.id), practice=practice, mode=mode, page=page, query=query
     )
+    if panel.query:
+        status = (
+            f"Search: {text(panel.query)} · {panel.total} matches · "
+            f"Page {panel.page + 1} of {panel.pages}."
+            if panel.total
+            else f"Search: {text(panel.query)} · 0 matches."
+        )
+    else:
+        status = f"Page {panel.page + 1} of {panel.pages} · {panel.total} fallacies."
     await respond(
         interaction,
-        "Choose a reasoning error. Exercises are original; reference links credit "
+        f"{status}\nChoose a reasoning error. Exercises are original; reference links credit "
         "Bo Bennett's Logically Fallacious.",
         panel,
     )

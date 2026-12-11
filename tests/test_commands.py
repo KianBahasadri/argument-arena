@@ -12,6 +12,7 @@ from discord import app_commands
 from argument_arena.admin_ui import OutputsView, RoutesView, show_admin
 from argument_arena.client import ArenaClient
 from argument_arena.config import Config
+from argument_arena.curriculum import find_fallacy
 from argument_arena.discord_gateway import DiscordGateway
 from argument_arena.help_ui import HELP, show_help
 from argument_arena.match_ui import (
@@ -36,6 +37,7 @@ from argument_arena.member_ui import (
     show_training,
     training_current,
     training_difficulty,
+    training_library,
 )
 from argument_arena.providers import ProviderError
 from argument_arena.settings import DEFAULTS, WEIGHTS, Actor, ArenaError
@@ -827,7 +829,50 @@ async def test_optional_fallacy_selection_preserves_other_practice_modes(client,
     )
     async with product.arena.repo.unit() as unit:
         session = await product.training._current(unit, A)
-    assert session["mode"] == "repair" and session["exercise"]["fallacy"] == entry
+    assert (
+        session["mode"] == "repair" and session["exercise"]["fallacy"] == find_fallacy(entry).name
+    )
+
+
+async def test_training_library_pagination_search_and_selection_beyond_page_one(client, product):
+    request = interaction()
+    await training_library(request, client)
+    first_view = view(request)
+    select = first_view.children[0]
+    assert len(select.options) == 20
+    assert "Page 1 of" in content(request)
+
+    next_page_req = interaction()
+    next_btn = next(
+        item for item in first_view.children if getattr(item, "label", "") == "Next page"
+    )
+    await next_btn.callback(next_page_req)
+    second_view = view(next_page_req)
+    assert "Page 2 of" in content(next_page_req)
+    assert len(second_view.children[0].options) == 20
+    assert second_view.children[0].options[0].value != select.options[0].value
+
+    search_req = interaction()
+    search_btn = next(
+        item for item in second_view.children if getattr(item, "label", "") == "Search fallacies"
+    )
+    await search_btn.callback(search_req)
+    searched = interaction()
+    await submit_form(
+        search_req.response.send_modal.call_args.args[0], searched, query="sharpshooter"
+    )
+    searched_view = view(searched)
+    assert len(searched_view.children[0].options) == 1
+    assert searched_view.children[0].options[0].value == "Texas-Sharpshooter-Fallacy"
+    assert any(getattr(item, "label", "") == "Clear search" for item in searched_view.children)
+
+    details = interaction()
+    await choose(searched_view, details, "Texas-Sharpshooter-Fallacy")
+    assert "Texas Sharpshooter Fallacy" in content(details)
+    assert "clustering illusion" in content(details)
+    assert any(
+        getattr(item, "label", "") == "Practice this fallacy" for item in view(details).children
+    )
 
 
 async def test_profiles_preserve_consent_privacy_and_public_history_navigation(client, product):

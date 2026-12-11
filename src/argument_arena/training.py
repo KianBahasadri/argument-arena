@@ -13,6 +13,11 @@ from argument_arena.settings import ArenaError, server_defaults
 MODES = {"spot", "selected", "mixed", "battle", "repair", "sound"}
 
 
+def _canonical_fallacy(name):
+    entry = find_fallacy(name)
+    return entry.name if entry else name
+
+
 class Training:
     def __init__(self, arena, llm):
         self.arena, self.repo, self.llm = arena, arena.repo, llm
@@ -62,37 +67,53 @@ class Training:
                 "training_progress", f"{actor.guild}:{actor.id}", {"attempts": []}
             )
             if entry is None:
-                # Rotate categories deterministically, then revisit weak recent performance.
-                counts = {
-                    e.name: sum(a["fallacy"] == e.name for a in progress["attempts"])
-                    for e in LIBRARY
-                }
-                entry = min(LIBRARY, key=lambda e: counts[e.name])
-                prefs = await unit.document("profile_prefs", f"{actor.guild}:{actor.id}", {})
-                if prefs.get("recommendations") and prefs.get("analysis"):
-                    observed = await unit.rows("SELECT id,data FROM documents WHERE kind='insight'")
-                    suggested = [
-                        find_fallacy(name)
-                        for row in observed
-                        if row["id"].startswith(f"{actor.guild}:{actor.id}:")
-                        and not json.loads(row["data"]).get("excluded")
-                        for name in json.loads(row["data"]).get("practice", [])
-                    ]
-                    if (
-                        suggested
-                        and suggested[-1] is not None
-                        and len(progress["attempts"]) % 3 == 0
+                # Prioritize core entries, then rotate catalog and revisit weak categories.
+                attempt_counts = {}
+                for attempt in progress["attempts"]:
+                    canonical = _canonical_fallacy(attempt["fallacy"])
+                    attempt_counts[canonical] = attempt_counts.get(canonical, 0) + 1
+                counts = {e.name: attempt_counts.get(e.name, 0) for e in LIBRARY}
+                core_entries = [e for e in LIBRARY if e.core] or list(LIBRARY)
+                practiced = [e for e in LIBRARY if counts[e.name] > 0]
+
+                def recent_score(item):
+                    samples = [
+                        a["score"]
+                        for a in progress["attempts"]
+                        if _canonical_fallacy(a["fallacy"]) == item.name
+                    ][-5:]
+                    return sum(samples) / len(samples)
+
+                if any(counts[e.name] == 0 for e in core_entries):
+                    entry = min(core_entries, key=lambda e: counts[e.name])
+                else:
+                    entry = min(LIBRARY, key=lambda e: counts[e.name])
+                    prefs = await unit.document("profile_prefs", f"{actor.guild}:{actor.id}", {})
+                    if prefs.get("recommendations") and prefs.get("analysis"):
+                        observed = await unit.rows(
+                            "SELECT id,data FROM documents WHERE kind='insight'"
+                        )
+                        suggested = [
+                            find_fallacy(name)
+                            for row in observed
+                            if row["id"].startswith(f"{actor.guild}:{actor.id}:")
+                            and not json.loads(row["data"]).get("excluded")
+                            for name in json.loads(row["data"]).get("practice", [])
+                        ]
+                        if (
+                            suggested
+                            and suggested[-1] is not None
+                            and len(progress["attempts"]) % 3 == 0
+                        ):
+                            entry = suggested[-1]
+                    elif practiced and (
+                        all(counts.values())
+                        or (
+                            len(progress["attempts"]) % 3 == 2
+                            and min(recent_score(item) for item in practiced) < 0.8
+                        )
                     ):
-                        entry = suggested[-1]
-                elif progress["attempts"] and all(counts.values()):
-
-                    def recent_score(item):
-                        samples = [
-                            a["score"] for a in progress["attempts"] if a["fallacy"] == item.name
-                        ][-5:]
-                        return sum(samples) / len(samples)
-
-                    entry = min(LIBRARY, key=recent_score)
+                        entry = min(practiced, key=recent_score)
             number = len(progress["attempts"])
             sound = mode == "sound" and number % 2 == 0
             exercise = self._exercise(entry, mode, topic, difficulty, sound, number)
@@ -280,7 +301,12 @@ class Training:
         )
         next_exercise = None
         if session["mode"] == "battle" and session["turn"] < session["target_turns"]:
-            entry = LIBRARY[session["turn"] % len(LIBRARY)]
+            index = int(
+                hashlib.sha256(f"{session['id']}:{session['turn']}".encode()).hexdigest(), 16
+            ) % len(LIBRARY)
+            entry = LIBRARY[index]
+            if entry.name == session["exercise"]["fallacy"] and len(LIBRARY) > 1:
+                entry = LIBRARY[(index + 1) % len(LIBRARY)]
             # A real dynamic bot turn may fail independently; grade still remains durable below.
             next_exercise = self._exercise(
                 entry, "battle", session["topic"], session["difficulty"], False, session["turn"]
@@ -355,7 +381,7 @@ class Training:
             attempts = progress["attempts"]
             categories = {}
             for attempt in attempts:
-                categories.setdefault(attempt["fallacy"], []).append(attempt)
+                categories.setdefault(_canonical_fallacy(attempt["fallacy"]), []).append(attempt)
             scores = {
                 name: {
                     "attempts": len(values),
@@ -374,7 +400,9 @@ class Training:
                     3, 1 + sum(a["score"] >= 0.8 for a in attempts[-10:]) // 4
                 ),
                 "by_fallacy": scores,
-                "recommendations": recommendations[:3] or [e.name for e in LIBRARY[:3]],
+                "recommendations": recommendations[:3]
+                or [e.name for e in LIBRARY if e.core][:3]
+                or [e.name for e in LIBRARY[:3]],
                 "latest": self.public(json.loads(latest["data"])) if latest else None,
             }
 

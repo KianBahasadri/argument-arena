@@ -22,7 +22,7 @@ dist/
 .terraform/
 crash.log
 backups/
-data/
+/data/
 .coverage
 htmlcov/
 secret*.yaml

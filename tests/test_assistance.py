@@ -185,3 +185,45 @@ async def test_claim_graph_moderation_coaching_and_frequency(product):
     private = [json.loads(r["data"]) for r in notices if r["id"].startswith("coaching:")]
     assert {r["user"] for r in private} == {A.id, B.id}
     assert len([r for r in notices if r["id"].startswith("live-notice:")]) == 1
+
+
+async def test_fallacy_detection_and_family_filter_canonicalize_labels(product):
+    match = await active(
+        product.arena,
+        {
+            "research": {"enabled": False},
+            "fallacies": {"enabled": True, "every": 1, "families": ["straw man", "Custom error"]},
+        },
+    )
+    product.llm.responses["analyze"] = lambda data: {
+        "claims": [],
+        "fallacies": [
+            {
+                "quote": data["message"]["content"],
+                "label": "Strawman-Fallacy",
+                "explanation": "Distorts the stated position.",
+            },
+            {
+                "quote": data["message"]["content"],
+                "label": "  Custom error ",
+                "explanation": "Unrecognized custom label.",
+            },
+            {
+                "quote": data["message"]["content"],
+                "label": "Ad hominem",
+                "explanation": "Filtered out by families setting.",
+            },
+        ],
+        "coaching": "",
+        "civility": {"message": "", "escalate": False},
+    }
+    await message(product.arena, match)
+    await drain(product)
+    async with product.arena.repo.unit() as unit:
+        notice = await unit.one(
+            "SELECT data FROM jobs WHERE kind='notice' AND id LIKE 'fallacies:%'"
+        )
+    payload = json.loads(notice["data"])["text"]
+    assert "Strawman Fallacy" in payload
+    assert "Custom error" in payload
+    assert "Ad Hominem" not in payload
