@@ -58,7 +58,7 @@ manual runs on Ubuntu with Python 3.12. A successful push/manual run on the
 canonical repository's `main` branch publishes:
 
 ```text
-ghcr.io/kianbahasadri/argument-arena:sha-<full-commit-sha>
+ghcr.io/klever-lab/argument-arena:sha-<full-commit-sha>
 ```
 
 Publication builds `linux/amd64`, labels the source revision, pulls the published
@@ -79,10 +79,14 @@ Its storage placement and availability are properties of the cluster's local
 volume. Pod UID/GID/fsGroup 10001 allow database writes; root filesystems are
 read-only, capabilities are dropped, privilege escalation is disabled and
 seccomp uses RuntimeDefault. Service account token automounting is disabled.
-The bot is outbound-only and defines no Service or Ingress.
+The bot exposes an internal ClusterIP `Service` (`argument-arena-stats`, port
+8080) with no Ingress; `stats_api.py` serves read-only public and explicitly
+public-opted-in stats exclusively to `klever-academy` pods via a pod-scoped
+`NetworkPolicy`.
 
-Namespace networking denies ingress/egress by default, then allows DNS and public
-HTTPS. Startup/liveness probes use `healthcheck --liveness`; readiness uses
+Namespace networking denies ingress/egress by default, then allows DNS, public
+HTTPS egress, and TCP 8080 ingress strictly from `klever-academy` pods in the
+`klever-academy` namespace. Startup/liveness probes use `healthcheck --liveness`; readiness uses
 `healthcheck`. The template sets resource requests/limits and graceful shutdown.
 
 Terraform inputs include image, guild ID, kubeconfig path, optional pull-secret
@@ -97,7 +101,7 @@ update the operator's saved image input if Terraform manages the installation,
 then apply it to the running deployment:
 
 ```bash
-kubectl -n argument-arena set image deployment/bot bot=ghcr.io/kianbahasadri/argument-arena@sha256:<digest>
+kubectl -n argument-arena set image deployment/bot bot=ghcr.io/klever-lab/argument-arena@sha256:<digest>
 kubectl -n argument-arena rollout status deployment/bot --timeout=180s
 kubectl -n argument-arena exec deployment/bot -- argument-arena healthcheck
 kubectl -n argument-arena logs deployment/bot --tail=30

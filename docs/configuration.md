@@ -17,6 +17,8 @@ either policy or documentation.
 | `AA_SEARCH_KEY_FILE` | Optional Brave key-file path. |
 | `AA_LLM_MODEL` | `minimax-m3.1-flash`. |
 | `AA_LLM_ENDPOINT` | OpenCode Go Chat Completions endpoint by default. |
+| `AA_STATS_HOST` | Optional bind host for the internal read-only stats API; `127.0.0.1`. |
+| `AA_STATS_PORT` | Optional TCP port (`1–65535`) for the internal read-only stats API; disabled when unset. |
 
 The only accepted LLM endpoints are
 `https://opencode.ai/inference/go/openai/v1/chat/completions` and

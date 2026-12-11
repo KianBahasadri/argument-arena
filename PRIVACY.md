@@ -13,5 +13,5 @@ not sell personal information or use Discord messages to train AI models.
 Records and backups may remain until the operator removes them. Deleting a Discord message
 or profile insight does not erase every stored copy. For access, correction, deletion or
 other privacy questions, contact your server administrator to reach the bot operator, or
-[request a private contact method](https://github.com/KianBahasadri/argument-arena/issues/new).
+[request a private contact method](https://github.com/klever-lab/argument-arena/issues/new).
 Do not post private information in public issues. Applicable privacy rights remain unchanged.

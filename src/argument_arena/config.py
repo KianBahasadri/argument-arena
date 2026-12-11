@@ -30,6 +30,8 @@ class Config:
     search_key_file: str | None = None
     llm_model: str = DEFAULT_LLM_MODEL
     llm_endpoint: str = DEFAULT_LLM_ENDPOINT
+    stats_host: str = "127.0.0.1"
+    stats_port: int | None = None
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "Config":
@@ -57,6 +59,19 @@ class Config:
             raise ConfigurationError(
                 "AA_LLM_ENDPOINT must name an OpenCode Go Responses or Chat Completions URL"
             )
+        stats_host = env.get("AA_STATS_HOST", "127.0.0.1").strip()
+        if not stats_host or any(c.isspace() for c in stats_host):
+            raise ConfigurationError("AA_STATS_HOST must name a bind address")
+        stats_port_raw = env.get("AA_STATS_PORT", "").strip()
+        stats_port: int | None = None
+        if stats_port_raw:
+            if (
+                not stats_port_raw.isascii()
+                or not stats_port_raw.isdecimal()
+                or not 1 <= int(stats_port_raw) <= 65535
+            ):
+                raise ConfigurationError("AA_STATS_PORT must be a TCP port from 1 to 65535")
+            stats_port = int(stats_port_raw)
         return cls(
             int(guild),
             Path(token_file),
@@ -67,6 +82,8 @@ class Config:
             env.get("AA_SEARCH_KEY_FILE") or None,
             model,
             endpoint,
+            stats_host,
+            stats_port,
         )
 
     def read_token(self) -> str:

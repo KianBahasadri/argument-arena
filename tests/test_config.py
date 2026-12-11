@@ -36,6 +36,10 @@ def test_config_defaults_and_file_only_secret(tmp_path):
         ("AA_DATA_DIR", " "),
         ("AA_SYNC_COMMANDS", "yes"),
         ("AA_LOG_LEVEL", "verbose"),
+        ("AA_STATS_HOST", "bad host"),
+        ("AA_STATS_PORT", "0"),
+        ("AA_STATS_PORT", "70000"),
+        ("AA_STATS_PORT", "abc"),
     ],
 )
 def test_invalid_config_never_echoes_values(tmp_path, key, value):
